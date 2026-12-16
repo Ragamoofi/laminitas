@@ -47,7 +47,9 @@ async function firebaseNet(){
       try{await D.update(RAIZ(''),u)}catch(e){throw 'taken'}},
     /* alias que la persona ya tiene en Chile (solo si de verdad es suyo) */
     async chileAlias(){try{const a=(await D.get(RAIZ('players/'+uid+'/a'))).val();if(typeof a!=='string'||aliasKey(a).length<2)return null;
-      const due=(await D.get(RAIZ('aliases/'+aliasKey(a)))).val();return due===uid?a:null}catch(e){return null}},
+      const k=aliasKey(a),due=(await D.get(RAIZ('aliases/'+k))).val();if(due===uid)return a;
+      /* alias antiguo de Chile que nunca quedó registrado: se registra a su nombre (si nadie más lo tiene) */
+      if(due==null){await D.update(RAIZ(''),{['aliases/'+k]:uid});return a}return null}catch(e){return null}},
     async send(id,t){const u={};u['trades/'+id]={f:t.f,fa:t.fa,to:t.to,ta:t.ta,give:csv(t.give),get:csv(t.get),st:'p',t:t.t};u['userTrades/'+t.f+'/'+id]=true;u['userTrades/'+t.to+'/'+id]=true;await D.update(R(''),u)},
     async status(id,st){await D.set(R('trades/'+id+'/st'),st)},
     async remove(id){const t=cur[id];const u={};u['trades/'+id]=null;u['userTrades/'+uid+'/'+id]=null;if(t)u['userTrades/'+(t.f===uid?t.to:t.f)+'/'+id]=null;await D.update(R(''),u).catch(()=>{})},
