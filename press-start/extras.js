@@ -79,7 +79,13 @@ async function closeCover(){
 $('#cvOpen').onclick=closeCover;
 $('.cvhit',cover).onclick=closeCover;
 $('#cvIndex').onclick=()=>{finishCover();indexModal()};
-$('#brand').onclick=openCover;
+/* El nombre del álbum (arriba a la izquierda) lleva a la portada Laminitas, para cambiar de álbum.
+   Antes de salir se guarda lo pendiente en la nube. */
+$('#brand').onclick=async()=>{
+  const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),q=new URLSearchParams(location.search);
+  const destino=local?'/laminitas/'+(q.has('local')?'?local':''):'https://ragamoofi.github.io/laminitas/';
+  try{const acc=window.albumAccount;if(acc&&acc.flush)await Promise.race([acc.flush(),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  location.href=destino};
 
 /* ================= ÍNDICE ================= */
 function indexModal(){
