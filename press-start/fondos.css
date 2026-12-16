@@ -1,0 +1,13 @@
+/* Fondos de pantalla (imágenes creadas en Canva) y textura de papel de las hojas.
+   Se elige en Opciones → «Fondo de pantalla». html[data-fondo] vale "base" si no se elige ninguno. */
+html[data-fondo="andes"] body,
+html[data-fondo="mapa"] body,
+html[data-fondo="atacama"] body{
+  background-color:#0b0f1d;background-repeat:no-repeat;background-position:center;background-size:cover;background-attachment:fixed}
+html[data-fondo="andes"] body{background-image:linear-gradient(#0b0f1d55,#0b0f1d99),url("imagenes/fondos/andes.webp")}
+html[data-fondo="mapa"] body{background-image:linear-gradient(#0b0f1d44,#0b0f1d88),url("imagenes/fondos/mapa.webp")}
+html[data-fondo="atacama"] body{background-image:linear-gradient(#0b0f1d44,#0b0f1d88),url("imagenes/fondos/atacama.webp")}
+
+/* Papel de las hojas del álbum (solo estilo clásico; herbario y estampillas traen su propia hoja) */
+html[data-papel="clasico"] .page{
+  background:radial-gradient(ellipse at 50% 50%,#f6ebcf99 0,#ead8ab88 100%),url("imagenes/fondos/papel.webp") center/cover,#ead8ab}

@@ -1,0 +1,49 @@
+/* ===== fx: página con físicas, efectos de pegado y apertura, animaciones generales ===== */
+
+/* Hoja completa con dos caras y bisagra en el lomo. */
+.pleaf{position:absolute;z-index:6;pointer-events:none;transform-origin:left center;transform-style:preserve-3d}
+.pleaf>.turn-face{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pleaf>.turn-face.left{transform:rotateY(180deg)}
+#book .page .slot{cursor:pointer}
+
+/* --- pegado de láminas --- */
+.slot.pop .card{animation:stickIn .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stickIn{0%{transform:scale(.97)}35%{transform:scale(1.035)}65%{transform:scale(.995)}100%{transform:scale(1)}}
+.ripple{position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;border-radius:50%;border:3px solid #ffe8a3aa;pointer-events:none;z-index:5}
+.ripple.p{border-color:#7dffb0;box-shadow:0 0 22px #7dffb0aa,inset 0 0 16px #7dffb066}
+.ripple.c{border-color:#c9b98f88}
+.card.shine::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,#0000 35%,#ffffffcc 50%,#0000 65%);background-size:260% 100%;animation:shineSweep .8s ease-out}
+@keyframes shineSweep{from{background-position:130% 0;opacity:1}to{background-position:-30% 0;opacity:0}}
+
+/* --- apertura de sobres --- */
+.shred{position:fixed;z-index:210;pointer-events:none;background:linear-gradient(135deg,#fff,#d9dce6);border-radius:1px;box-shadow:0 0 3px #0006}
+.flare{position:fixed;z-index:205;width:340px;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#fff9 12%,#bfe4ff66 32%,#0000 66%);mix-blend-mode:screen}
+.flare.gold{background:radial-gradient(circle,#fff 0,#ffe9a0aa 14%,#ffb30066 36%,#0000 68%)}
+.ring{position:fixed;z-index:204;width:90px;aspect-ratio:1;border-radius:50%;border:4px solid #fff;pointer-events:none}
+.rays{position:absolute;left:50%;top:44%;width:min(130vw,980px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--c) 0 5deg,#0000 5deg 16deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,#0000 66%);mask-image:radial-gradient(circle,#000 0,#0000 66%);
+  opacity:0;animation:raysIn .7s .05s forwards,raysSpin 26s linear infinite}
+@keyframes raysIn{to{opacity:.55}}
+@keyframes raysSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* --- interfaz en general --- */
+.modal{animation:modalIn .42s cubic-bezier(.2,1.35,.4,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.88)}}
+.btn,.ibtn,.packbtn,.chip{transition:transform .14s cubic-bezier(.3,1.6,.5,1),filter .2s,box-shadow .2s,background .2s}
+.btn:hover:not(:disabled),.ibtn:hover,.packbtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.ibtn:active,.packbtn:active,.chip:active{transform:scale(.92)}
+.toast{animation:toastIn 3.3s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes toastIn{0%{opacity:0;transform:translateY(26px) scale(.9)}7%{opacity:1;transform:translateY(-4px) scale(1.03)}11%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+#tabs button{transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
+#tabs button:hover{transform:translateY(-2px)}
+.titem{transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .2s}
+.titem:hover:not(.ghosted){transform:translateY(-10px) scale(1.06) rotate(-1.5deg);filter:drop-shadow(0 10px 8px #0008)}
+.slot.filled{transition:filter .25s}
+.slot.filled:hover{filter:drop-shadow(0 6px 8px #0007)}
+#pfill{transition:width .9s cubic-bezier(.2,1,.3,1)}
+.badge-new{animation:badgePop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes badgePop{from{transform:scale(0) rotate(-20deg)}}
+.sc{animation-timing-function:cubic-bezier(.3,1.5,.5,1)}

@@ -1,0 +1,10 @@
+Música 8 bits del álbum (licencias libres, descargada de OpenGameArt.org):
+
+aventura-1.mp3, aventura-2.mp3, seleccion.mp3
+  "Chiptune Adventures" (Stage 1, Stage 2, Stage Select) de Juhani Junkala.
+  Licencia CC0 (dominio público). https://opengameart.org/content/4-chiptunes-adventure
+
+c64-uptempo.mp3, c64-shanty.mp3, c64-freddie.mp3
+  "Uptempo Chiptune", "Shanty" y "Freddie the Spider" de Skrjablin, hechos para el chip SID
+  del Commodore 64 (GoatTracker). Liberados al dominio público.
+  https://opengameart.org/content/6-genuinely-c64-soundtracks-released-as-public-domain-may-2017

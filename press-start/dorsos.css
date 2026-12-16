@@ -1,0 +1,61 @@
+/* Dorsos de las láminas (imágenes creadas en Canva, 800×1120 WebP).
+   Se elige en Opciones → «Dorso de las láminas». html[data-dorso] siempre tiene valor:
+   si el jugador no elige, sigue el estilo de las láminas (clasico · herbario · estampillas). */
+html[data-dorso="clasico"] .cface.back,
+html[data-dorso="herbario"] .cface.back,
+html[data-dorso="estampillas"] .cface.back,
+html[data-dorso="cordillera"] .cface.back{
+  background-color:#0b0f1d;background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  border:0;box-shadow:none}
+html[data-dorso="clasico"] .cface.back{background-image:url("imagenes/dorsos/clasico.webp")}
+html[data-dorso="herbario"] .cface.back{background-image:url("imagenes/dorsos/herbario.webp")}
+html[data-dorso="estampillas"] .cface.back{background-image:url("imagenes/dorsos/estampillas.webp")}
+html[data-dorso="cordillera"] .cface.back{background-image:url("imagenes/dorsos/cordillera.webp")}
+/* la estrella ya viene dibujada en la imagen */
+html[data-dorso="clasico"] .cface.back span,
+html[data-dorso="herbario"] .cface.back span,
+html[data-dorso="estampillas"] .cface.back span,
+html[data-dorso="cordillera"] .cface.back span{display:none}
+
+/* Láminas horizontales: versión apaisada de cada dorso (1000×700) */
+html[data-dorso="clasico"] .card.land .cface.back{background-image:url("imagenes/dorsos/clasico-h.webp")}
+html[data-dorso="herbario"] .card.land .cface.back{background-image:url("imagenes/dorsos/herbario-h.webp")}
+html[data-dorso="estampillas"] .card.land .cface.back{background-image:url("imagenes/dorsos/estampillas-h.webp")}
+html[data-dorso="cordillera"] .card.land .cface.back{background-image:url("imagenes/dorsos/cordillera-h.webp")}
+
+/* Dorso Estampilla: mismo borde perforado que el frente de las láminas.
+   La imagen se amplía un poco para recortar su propio borde blanco y la dentadura la hace la máscara. */
+html[data-dorso="estampillas"]{
+  --perf-v:
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 4.8%) calc(100% - 3.45%) no-repeat,
+    radial-gradient(circle farthest-side at 50% 0,#0000 0 28%,#000 31%) 50% 0/8.333% 5.882% repeat-x,
+    radial-gradient(circle farthest-side at 50% 100%,#0000 0 28%,#000 31%) 50% 100%/8.333% 5.882% repeat-x,
+    radial-gradient(circle farthest-side at 0 50%,#0000 0 28%,#000 31%) 0 50%/8.333% 5.882% repeat-y,
+    radial-gradient(circle farthest-side at 100% 50%,#0000 0 28%,#000 31%) 100% 50%/8.333% 5.882% repeat-y;
+  --perf-h:
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 4.8%) calc(100% - 3.45%) no-repeat,
+    radial-gradient(circle farthest-side at 50% 0,#0000 0 28%,#000 31%) 50% 0/8.333% 11.67% repeat-x,
+    radial-gradient(circle farthest-side at 50% 100%,#0000 0 28%,#000 31%) 50% 100%/8.333% 11.67% repeat-x,
+    radial-gradient(circle farthest-side at 0 50%,#0000 0 28%,#000 31%) 0 50%/8.333% 12.5% repeat-y,
+    radial-gradient(circle farthest-side at 100% 50%,#0000 0 28%,#000 31%) 100% 50%/8.333% 12.5% repeat-y}
+html[data-dorso="estampillas"] .cface.back{
+  background-size:108% 108%;border-radius:1.4% / 1%;
+  -webkit-mask:var(--perf-v);mask:var(--perf-v)}
+html[data-dorso="estampillas"] .card.land .cface.back{
+  background-size:108% 112%;-webkit-mask:var(--perf-h);mask:var(--perf-h)}
+html[data-dorso="estampillas"] .jc{border-radius:1.4% / 1%}
+
+/* Dorsos de los temas nuevos */
+html[data-dorso="navegante"] .cface.back,
+html[data-dorso="altiplano"] .cface.back,
+html[data-dorso="patagonia"] .cface.back{
+  background-color:#0b0f1d;background-repeat:no-repeat;background-position:center;background-size:100% 100%;border:0;box-shadow:none}
+html[data-dorso="navegante"] .cface.back{background-image:url("imagenes/dorsos/navegante.webp")}
+html[data-dorso="altiplano"] .cface.back{background-image:url("imagenes/dorsos/altiplano.webp")}
+html[data-dorso="patagonia"] .cface.back{background-image:url("imagenes/dorsos/patagonia.webp")}
+html[data-dorso="navegante"] .card.land .cface.back{background-image:url("imagenes/dorsos/navegante-h.webp")}
+html[data-dorso="altiplano"] .card.land .cface.back{background-image:url("imagenes/dorsos/altiplano-h.webp")}
+html[data-dorso="patagonia"] .card.land .cface.back{background-image:url("imagenes/dorsos/patagonia-h.webp")}
+html[data-dorso="navegante"] .cface.back span,
+html[data-dorso="altiplano"] .cface.back span,
+html[data-dorso="patagonia"] .cface.back span{display:none}

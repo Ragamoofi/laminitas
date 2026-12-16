@@ -1,0 +1,117 @@
+/* Pantalla de carga: es la misma portada del álbum, así al terminar no hay salto. */
+#carga {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(at 50% 35%, #233063 0, #080b18 70%);
+  color: #fff1cf;
+  transition: opacity .45s ease, visibility .45s;
+}
+#carga.fuera { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.carga-libro {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: min(74vw, 460px, calc(66dvh * .73));
+  aspect-ratio: 3 / 4.1;
+  border-radius: 6px 14px 14px 6px;
+  background: #102d3b url("imagenes/portada-pressstart.jpg") center / cover no-repeat;
+  box-shadow: 0 24px 50px #000a, inset 14px 0 18px -10px #000b;
+  container-type: inline-size;
+}
+.carga-libro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #071e3577, transparent 40%, transparent 75%, #031423cc);
+}
+/* Un reflejo que recorre la tapa: se nota que sigue trabajando. */
+.carga-libro::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, #ffe9b72e, transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  animation: carga-reflejo 2.2s ease-in-out infinite;
+}
+.carga-marco {
+  position: absolute;
+  inset: 14px 14px 14px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6%;
+  border: 1px solid #deb975ac;
+  border-radius: 6px 10px 10px 6px;
+  text-align: center;
+  text-shadow: 0 2px 6px #001422;
+}
+.carga-marco b {
+  font: 700 16cqw/1.15 Georgia, serif;
+  letter-spacing: .2em;
+  margin-right: -.2em;
+  color: #fff0c9;
+}
+.carga-marco i {
+  width: 70%;
+  height: 2px;
+  margin: 6px 0 8px;
+  background: linear-gradient(90deg, transparent, #e8c36b, transparent);
+}
+.carga-marco span {
+  font: 700 4.1cqw Cinzel, Georgia, serif;
+  letter-spacing: .34em;
+  margin-right: -.34em;
+  color: #ffe9b7;
+}
+.carga-marco small {
+  margin-top: 6px;
+  font: 3.6cqw system-ui, sans-serif;
+  letter-spacing: .4em;
+  margin-right: -.4em;
+  color: #f4dab1;
+}
+
+.carga-pie {
+  width: min(74vw, 340px);
+  height: 44px;
+  margin-top: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.carga-barra {
+  height: 6px;
+  border-radius: 6px;
+  background: #ffffff17;
+  overflow: hidden;
+}
+.carga-barra i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a9731f, #f3d27c);
+  transform-origin: left;
+  transform: scaleX(var(--avance, .08));
+  transition: transform .35s ease;
+}
+.carga-pie p {
+  margin: 0;
+  font: 700 13px Cinzel, Georgia, serif;
+  letter-spacing: .08em;
+}
+
+@keyframes carga-reflejo {
+  60%, 100% { transform: translateX(340%) skewX(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carga-libro::after { display: none; }
+  #carga, .carga-barra i { transition: none; }
+}

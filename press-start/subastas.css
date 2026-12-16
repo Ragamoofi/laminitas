@@ -1,0 +1,76 @@
+/* Subastas (dentro de la ventana de intercambios) */
+.au-tabs{display:flex;gap:6px;justify-content:center;margin:0 0 10px;padding:4px;border-radius:99px;background:#0b103099;border:1px solid #ffffff1f}
+.au-tabs button{flex:1;font:inherit;font-family:var(--font);font-weight:900;letter-spacing:.08em;font-size:13px;color:inherit;background:none;border:0;border-radius:99px;padding:8px 6px;cursor:pointer;opacity:.7}
+.au-tabs button.on{background:linear-gradient(#ffe08a,#e0a41c);color:#2a1c00;opacity:1}
+.au-tabs b{display:inline-block;min-width:18px;margin-left:5px;border-radius:99px;background:#a3283a;color:#fff;font-size:11px;font-family:system-ui,sans-serif}
+.au p{margin:0}
+.au-regla{font-size:11.5px;text-align:center;opacity:.75;line-height:1.5}
+.au-h{font-family:var(--font);color:var(--gold2);letter-spacing:.08em;font-size:15px;margin:14px 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.au-h small{font-family:system-ui,sans-serif;letter-spacing:0;font-size:12px;color:#c6c9dc}
+.au-vacio{text-align:center;font-size:12.5px;opacity:.7;padding:10px}
+.au .common{--rc:#c9a27a}.au .rare{--rc:#b9cbe6}.au .epic{--rc:#ffd54a}.au .legendary{--rc:#ff6ec0}
+.au-propia{border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);border-radius:14px;padding:10px;margin-bottom:8px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 18%,transparent),#0b103099 60%)}
+.au-cab{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.au-cab .au-img{width:62px;flex:none}
+.au-info{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}.au-info b{font-size:14px}
+.au-img{display:grid;place-items:center;aspect-ratio:1;border-radius:9px;border:2px solid var(--rc);background:#0006 center/cover no-repeat;font-size:30px;box-shadow:0 0 12px color-mix(in srgb,var(--rc) 35%,transparent)}
+.au-stars{color:var(--rc);font-size:11px;letter-spacing:.1em}
+.au small{font-size:11px;opacity:.7}
+.au-vende{font-size:11.5px;color:#c6c9dc}.au-reloj{font-size:12px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.au-mejor{display:block;color:#7fe0a8;opacity:1!important;font-weight:700;margin-top:4px}
+.au-oferta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #ffffff1f;border-radius:10px;padding:6px 8px;margin-top:5px;background:#0000002e}
+.au-oferta.yo{border-color:#f2c14e;background:#f2c14e1f}
+.au-quien{display:flex;flex-direction:column;min-width:96px;font-size:12.5px}
+.au-minis{display:flex;flex-wrap:wrap;gap:6px;flex:1;max-height:96px;overflow:auto;padding:4px 2px}
+.au-mini{position:relative;display:block}
+.au-mini .th{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;border:1.5px solid var(--rc);background:#0006 center/cover;font-size:17px}
+.au-mini b{position:absolute;right:-5px;top:-5px;background:#f2c14e;color:#241a00;border-radius:99px;font-size:9px;padding:0 4px}
+.au-seguro{background:#a3283a!important;color:#fff!important;border-color:#ff8a8a!important}
+.au-tienda{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px}
+.au-item{position:relative;display:flex;flex-direction:column;gap:2px;padding:7px;text-align:center;font:inherit;color:inherit;cursor:pointer;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);background:linear-gradient(color-mix(in srgb,var(--rc) 16%,#0b1030),#0b1030 70%);transition:transform .12s,box-shadow .12s}
+.au-item:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0008}
+.au-item .au-img{width:100%;border-width:1px}.au-item b{font-size:12.5px;line-height:1.2}
+.au-puja{font-size:10.5px;border-top:1px solid #ffffff1f;padding-top:4px;margin-top:auto}.au-puja strong{color:var(--gold2);overflow-wrap:anywhere}
+.au-falta,.au-tuya{font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:1px 8px;background:#7fe0a8;color:#06301a}
+.au-falta{position:absolute;top:-6px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:1;box-shadow:0 2px 6px #0009}
+.au-tuya{background:#f2c14e;color:#241a00;align-self:center}.au-tuya.baja{background:#ff9b9b;color:#3b0008}
+.au-grid{max-height:min(34dvh,330px)}
+@media(max-width:560px){.au-tienda{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+
+/* Botón de subastas a la vista: flota sobre la esquina de la bandeja, no empuja nada */
+#tray{position:relative}
+/* Fuente y colores vienen de .btn (index.html), así siguen el tema elegido; aquí solo la posición */
+#subBtn{position:absolute;right:14px;bottom:calc(100% + 8px);z-index:25;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:transform .12s,filter .12s}
+#subBtn[hidden]{display:none}
+#subBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#subBtn b{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--activo-ui,#2a1c00);color:var(--acento-ui,#ffe69a);font:800 11px system-ui,sans-serif}
+#subBtn b.ofertas{background:#c0283f;color:#fff;animation:subpulso 1.4s ease-in-out infinite}
+@keyframes subpulso{50%{transform:scale(1.2)}}
+@media(max-width:700px){#subBtn{right:6px;bottom:calc(100% + 41px);height:25px;font-size:10px;letter-spacing:.02em;padding:0 9px;gap:4px;box-shadow:0 3px 9px #0009}#subBtn b{min-width:15px;height:15px;padding:0 3px;font-size:9.5px}}
+@media(max-height:520px) and (orientation:landscape){#tray{position:sticky}#subBtn{right:8px;bottom:8px;font-size:10px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){#subBtn b.ofertas{animation:none}}
+
+/* en el celular las láminas ofrecidas van en su propia fila */
+@media(max-width:560px){.au-oferta .au-quien{flex:1;min-width:0;overflow-wrap:anywhere}.au-oferta .au-minis{order:3;flex:1 1 100%;max-height:132px}}
+
+/* Botón a Quiltro: espejo del de Subastas, al otro lado, sin mover nada */
+#quiltroBtn{position:absolute;left:14px;bottom:calc(100% + 8px);z-index:25;white-space:nowrap;transition:transform .12s,filter .12s}
+#quiltroBtn[hidden]{display:none}
+#quiltroBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@media(max-width:700px){#quiltroBtn{left:6px;bottom:calc(100% + 41px);height:25px;font-size:10px;letter-spacing:.02em;padding:0 9px;box-shadow:0 3px 9px #0009}}
+@media(max-height:520px) and (orientation:landscape){#quiltroBtn{left:8px;bottom:8px;font-size:10px;padding:4px 10px}}
+
+/* celular: tres láminas por fila al elegir, y los botones flotantes sin tapar el número de página */
+@media(max-width:480px){.au .au-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px) and (orientation:portrait){#subBtn,#quiltroBtn{font-size:9px;padding:0 8px;gap:3px;letter-spacing:0}#subBtn b{position:absolute;top:-7px;right:-3px}}
+
+/* tutorial antes de ir a Quiltro: usa los colores del tema */
+.qt h2{text-align:center}
+.qt p{margin:0 0 12px;text-align:center}
+.qt ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qt li{display:flex;gap:11px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:#ffffff0f;font-size:13px;line-height:1.4}
+.qt li>.emoji{font-size:22px;line-height:1.2}
+.qt li b{display:block;font-family:var(--font);letter-spacing:.04em;color:var(--acento-ui,var(--gold2))}
+.qt .qt-pregunta{margin:14px 0 0;font-family:var(--font);font-weight:700}
+.qt .row{margin-top:10px}
+@media(max-width:480px),(max-height:700px){.modal:has(.qt){padding:14px}.qt h2{margin-bottom:6px;font-size:20px}.qt p{font-size:12.5px;line-height:1.35;margin-bottom:8px}.qt ul{gap:5px}.qt li{padding:6px 9px;font-size:12px;line-height:1.3;gap:9px}.qt li>.emoji{font-size:18px}.qt .qt-pregunta{margin-top:8px}.qt .row{margin-top:7px}.qt .btn{padding:8px 16px;font-size:13px}}

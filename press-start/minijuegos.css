@@ -1,0 +1,40 @@
+/* Sala Arcade */
+.arc-sala{max-width:540px!important;width:min(540px,96vw)!important}
+.arc-pant{max-width:none!important;width:min(860px,96vw)!important}
+.arc-cv,.arc-minas,.arc-memo{max-width:100%}
+.arc-minas button{font-size:clamp(9px,2.2vmin,16px)!important}
+.arc-sala h2,.arc-pant h2{font-family:'Press Start 2P',monospace;font-size:16px;color:#fff36b;text-shadow:0 0 10px #fff36b88;margin:0 0 8px;text-align:center}
+.arc-sub{text-align:center;font-size:14px;color:#cfe3ff;margin:0 0 14px}
+.arc-lista{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.arc-juego{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:10px;border:2px solid #8a5cff;background:linear-gradient(160deg,#1a1150,#0b0d2c);color:#cfe3ff;cursor:pointer;font:inherit;box-shadow:0 0 14px #8a5cff44;transition:transform .12s,box-shadow .12s}
+.arc-juego:hover{transform:translateY(-3px);box-shadow:0 0 22px #ff3fd277;border-color:#ff3fd2}
+.arc-juego.ganado{border-color:#4dff9a;box-shadow:0 0 14px #4dff9a44}
+.arc-ic{font-size:34px;filter:drop-shadow(0 0 6px #fff6)}
+.arc-juego b{font-family:'Press Start 2P',monospace;font-size:11px;color:#2ef2ff}
+.arc-juego small{font-size:12px;text-align:center;line-height:1.3}
+.arc-juego em{font-style:normal;font-size:12px;color:#fff36b}.arc-juego.ganado em{color:#4dff9a}
+.arc-juego i{font-style:normal;font-size:11px;opacity:.7}
+.arc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.arc-top h2{margin:0;font-size:13px}
+.arc-meta{font-size:11px;color:#fff36b;text-align:right;max-width:150px}
+.arc-hud{display:flex;justify-content:space-around;font-family:'Press Start 2P',monospace;font-size:9px;color:#cfe3ff;margin:0 0 8px}.arc-hud b{color:#fff36b}
+.arc-cv{display:block;margin:0 auto;max-width:100%;border:3px solid #2ef2ff;border-radius:6px;box-shadow:0 0 18px #2ef2ff55;image-rendering:pixelated;touch-action:none;background:#07081f}
+.arc-msg{text-align:center;min-height:22px;margin-top:10px;font-size:14px;color:#cfe3ff}.arc-msg b{color:#fff36b}
+.arc-pad{display:none;flex-direction:column;align-items:center;gap:4px;margin:10px 0}.arc-pad div{display:flex;gap:4px}
+.arc-pad button{width:52px;height:44px;border-radius:8px;border:2px solid #ff3fd2;background:#1a1150;color:#fff;font-size:18px}
+@media (hover:none){.arc-pad{display:flex}}
+.arc-minas{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;width:min(408px,100%);margin:0 auto;user-select:none}
+.arc-minas button{aspect-ratio:1;border:2px solid #3a3f8f;border-radius:4px;background:linear-gradient(#2a2f7a,#1a1d55);color:#fff;font:700 12px 'Press Start 2P',monospace;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arc-minas button:hover:not(.ab){border-color:#2ef2ff}
+.arc-minas button.ab{background:#0b0d2c;border-color:#1c2050;cursor:default}
+.arc-minas button.boom{background:#ff3fd2}
+#flag.on{border-color:#fff36b;color:#fff36b}
+.arc-memo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:min(460px,100%);margin:0 auto}
+.arc-memo button{position:relative;aspect-ratio:3/4;border:2px solid #8a5cff;border-radius:8px;background:#1a1150;padding:0;overflow:hidden;cursor:pointer}
+.arc-memo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.arc-memo .dorso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#ff3fd2;text-shadow:0 0 8px #ff3fd2;background:repeating-linear-gradient(45deg,#1a1150 0 8px,#221866 8px 16px)}
+.arc-memo .vuelta img,.arc-memo .par img{opacity:1}.arc-memo .vuelta .dorso,.arc-memo .par .dorso{display:none}
+.arc-memo .par{border-color:#4dff9a;box-shadow:0 0 12px #4dff9a77}
+
+.arc-bono{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:10px;border:2px dashed #fff36b;background:#fff36b14;color:#fff3c0}
+.arc-bono span{font-size:26px}.arc-bono b{display:block;font-family:'Press Start 2P',monospace;font-size:10px;color:#fff36b;margin-bottom:4px}.arc-bono small{font-size:13px}
+.arc-bono.listo{border-style:solid;border-color:#4dff9a;background:#4dff9a14}.arc-bono.listo b{color:#4dff9a}

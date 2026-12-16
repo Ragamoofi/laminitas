@@ -1,0 +1,147 @@
+/* PRESS START · Estilos de láminas para «Personalizar el álbum».
+   Neón arcade es el estilo por defecto (arcade.css). Aquí van las variantes:
+   Game Boy · Cartucho · Synthwave · Pantalla CRT.
+   La rareza se nota en el filo de la lámina (--ra) y en los brillos de las legendarias. */
+
+/* las medidas en cqw de la carcasa se calculan con el ancho de la lámina (antes usaban el de la pantalla y el borde salía grueso) */
+html .card{container-type:inline-size}
+html .card{--ra:#2ef2ff}
+html .card.r-rare{--ra:#e9eeff}
+html .card.r-epic{--ra:#ffbf1f}
+html .card.r-legendary{--ra:#ff3fd2}
+
+/* ============ GAME BOY: carcasa gris, pantalla verde de 4 tonos ============ */
+html[data-cartas="gameboy"] .card .cface.front{background:linear-gradient(160deg,#d9d6cc,#b9b6aa 60%,#a7a397) !important;box-shadow:inset 0 0 0 .9cqw var(--ra),inset 0 0 0 1.6cqw #0004 !important}
+html[data-cartas="gameboy"] .card:not(.full-art,.quad,.pano) .cframe{background:#9bbc0f !important;color:#0f380f !important;border-radius:1.2cqw 1.2cqw 7cqw 1.2cqw !important;box-shadow:inset 0 0 0 1.2cqw #4a4f6b,inset 0 0 0 1.8cqw #8bac0f !important}
+html[data-cartas="gameboy"] .card .ctop{color:#306230 !important;text-shadow:none !important}
+html[data-cartas="gameboy"] .card .cstars{color:#0f380f !important;text-shadow:none !important}
+html[data-cartas="gameboy"] .card:not(.full-art) .cart{border:1cqw solid #306230;box-shadow:0 0 0 .6cqw #8bac0f;border-radius:.6cqw}
+html[data-cartas="gameboy"] .card:not(.full-art) .cname{font-family:var(--pixel) !important;font-weight:400 !important;color:#0f380f !important;text-shadow:none !important;letter-spacing:0 !important;line-height:1.35;font-size:4.6cqw !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+html[data-cartas="gameboy"] .card:not(.full-art) .cgroup{color:#306230 !important;font-weight:700}
+html[data-cartas="gameboy"] .card:not(.full-art) .cdesc{color:#0f380f !important}
+
+
+
+
+/* Miniaturas del panel Personalizar */
+.mc-clasico i{background:linear-gradient(180deg,#2a1d6e 0 58%,#08061f 58%) !important;border:3px solid #2ef2ff !important;box-shadow:0 0 8px #2ef2ff88}
+.mc-gameboy i{background:linear-gradient(180deg,#9bbc0f 0 60%,#306230 60%) !important;border:3px solid #c4c1b6 !important;border-radius:2px 2px 9px 2px !important}
+
+/* Marcos más anchos para que se vea la carcasa (la lámina de neón usa un borde fino) */
+html[data-cartas="gameboy"] .card:not(.full-art,.quad,.pano) .cframe{inset:5cqw 5cqw 9cqw !important}
+/* detalles de carcasa: botón del Game Boy, ranuras del cartucho, perilla del televisor */
+html[data-cartas="gameboy"] .card:not(.full-art,.quad,.pano) .cface.front::before{content:"";position:absolute;right:7cqw;bottom:2.2cqw;width:4.5cqw;height:4.5cqw;border-radius:50%;background:#a3155f;box-shadow:-6cqw 1.6cqw 0 #a3155f;z-index:2}
+
+/* ==================================================================================
+   Estilos de lámina v2 (16-12-2026): Cartucho, Synthwave y Pantalla CRT rehechos.
+   Cada uno tiene su propia carcasa (también en las holográficas a toda imagen).
+   Las piezas de puzzle quedan fuera para que sigan viéndose como una sola lámina.
+   ================================================================================== */
+
+/* ---------- CARTUCHO: plástico gris con estrías y etiqueta impresa color crema ---------- */
+html[data-cartas="cartucho"] .card:not(.quad,.pano) .cface.front{
+  background:
+    repeating-linear-gradient(90deg,transparent 0 2.4cqw,#00000033 2.4cqw 3.3cqw) 50% 1.8cqw/76% 4.6cqw no-repeat,
+    linear-gradient(180deg,#c6c6ce 0%,#a2a2ac 34%,#86868f 100%) !important;
+  box-shadow:inset 0 0 0 .9cqw var(--ra),inset 0 1.4cqw 0 0 #ffffff2e,inset 0 -1.4cqw 2.6cqw #0006 !important}
+html[data-cartas="cartucho"] .card:not(.quad,.pano) .cframe{inset:8.6cqw 5.6cqw 6.6cqw !important;padding:0 !important;border-radius:1.8cqw !important;
+  background:#f4eedf !important;color:#1d1d26 !important;
+  box-shadow:0 0 0 .7cqw #5b5b65,0 0 0 1.2cqw #d6d6dc,inset 0 -1.5cqw 0 var(--ra) !important}
+html[data-cartas="cartucho"] .card:not(.quad,.pano) .ctop{background:#1d1d26;color:#fff !important;text-shadow:none !important;padding:1.7cqw 3.2cqw !important;margin:0 !important;align-items:center}
+html[data-cartas="cartucho"] .card:not(.quad,.pano) .cstars{color:#ffd23f !important}
+html[data-cartas="cartucho"] .card:not(.quad,.pano,.full-art) .cart{margin:0 !important;border-radius:0 !important;border-bottom:.9cqw solid #1d1d26;box-shadow:none !important;background-color:#2a2a34}
+html[data-cartas="cartucho"] .card:not(.quad,.pano,.full-art) .cname{color:#1d1d26 !important;text-shadow:none !important;text-transform:uppercase;font-size:6.4cqw !important;letter-spacing:.02em !important;padding:0 3cqw !important;margin-top:2.2cqw !important}
+html[data-cartas="cartucho"] .card:not(.quad,.pano,.full-art) .cgroup{color:#d42a2a !important;font-weight:700;padding:0 3cqw}
+html[data-cartas="cartucho"] .card:not(.quad,.pano,.full-art) .cdesc{color:#45454f !important;padding:0 4cqw 2.8cqw !important}
+html[data-cartas="cartucho"] .card.full-art:not(.quad,.pano) .cname{color:#fff !important;text-shadow:.5cqw .5cqw 0 #000,0 0 2cqw #000 !important;text-transform:uppercase}
+
+/* ---------- SYNTHWAVE: marco de cromo, sol de atardecer y grilla en el horizonte ---------- */
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cface.front{
+  background:linear-gradient(155deg,#ffffff 0%,#b9bfe3 16%,#585d90 33%,#f3f5ff 50%,#8e94c6 66%,#383b6a 83%,#e2e6ff 100%) !important;
+  box-shadow:inset 0 0 0 .7cqw var(--ra),inset 0 0 0 1.3cqw #00000030 !important}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cframe{inset:4.6cqw !important;border-radius:2.4cqw !important;
+  background:
+    radial-gradient(circle at 50% 33%,#ffe14a 0 13%,#ff8a3d 21%,#ff2d95 30%,transparent 44%),
+    linear-gradient(180deg,#15002f 0%,#2c0752 46%,#16002f 70%,#07001a 100%) !important;
+  box-shadow:inset 0 0 0 .45cqw #ff5fd6bb,inset 0 0 5cqw #000b !important}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cframe::before{content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:36%;pointer-events:none;z-index:0;
+  background:linear-gradient(#ff3fd2 .3cqw,transparent .3cqw) 0 0/100% 4.2cqw,linear-gradient(90deg,#ff3fd2 .3cqw,transparent .3cqw) 50% 0/7cqw 100%;
+  transform:perspective(24cqw) rotateX(58deg);transform-origin:50% 0;opacity:.5;
+  -webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cframe > :not(.cart){position:relative;z-index:1}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .ctop{color:#fff !important;text-shadow:0 0 1cqw #ff3fd2 !important}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cstars{color:#ffe14a !important}
+html[data-cartas="synthwave"] .card:not(.quad,.pano,.full-art) .cart{border:.5cqw solid #ff7ad9;border-radius:1.6cqw;box-shadow:0 0 2.4cqw #ff3fd2aa}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cname{font-style:italic;text-transform:uppercase;font-size:7cqw !important;letter-spacing:.03em !important;color:#fff4fd !important;
+  text-shadow:.45cqw .45cqw 0 #ff2d95,-.3cqw -.3cqw 0 #2ef2ffaa,0 0 2cqw #ff3fd2 !important}
+html[data-cartas="synthwave"] .card:not(.quad,.pano) .cgroup{color:#2ef2ff !important;text-shadow:0 0 1cqw #2ef2ff88}
+html[data-cartas="synthwave"] .card:not(.quad,.pano,.full-art) .cdesc{color:#f6e0ff !important}
+
+/* ---------- PANTALLA CRT: televisor de los 80, pantalla curva de fósforo, parlante y perillas ---------- */
+html[data-cartas="crt"] .card:not(.quad,.pano) .cface.front{
+  background:
+    repeating-linear-gradient(90deg,transparent 0 1cqw,#000000aa 1cqw 1.9cqw) 7cqw calc(100% - 3cqw)/36% 4.4cqw no-repeat,
+    linear-gradient(180deg,#3b3b44,#27272d 55%,#1b1b20) !important;
+  box-shadow:inset 0 0 0 .7cqw var(--ra),inset 0 .5cqw 0 1cqw #ffffff12,inset 0 -1cqw 2cqw #000a !important}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cframe{inset:5.6cqw 5.6cqw 11.6cqw !important;border-radius:7cqw / 6cqw !important;
+  background:radial-gradient(ellipse at 50% 42%,#123321,#04110a 80%) !important;
+  box-shadow:0 0 0 .9cqw #0d0d10,0 0 0 1.6cqw #4b4b54,inset 0 0 5cqw #000,inset 0 0 1.2cqw #000 !important}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cframe::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg,#00000059 0 .45cqw,transparent .45cqw 1.1cqw),radial-gradient(ellipse at 28% 12%,#ffffff1f,transparent 42%),radial-gradient(ellipse at 50% 50%,transparent 60%,#000a 100%)}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cface.front::before{content:"";position:absolute;right:6cqw;bottom:2.6cqw;width:5.6cqw;height:5.6cqw;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#a5a5ad,#3a3a42 55%,#1c1c21);box-shadow:-8cqw 0 0 -.2cqw #4a4a52,0 .4cqw .8cqw #000a}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cface.front::after{content:"";position:absolute;left:47%;bottom:4.6cqw;width:2cqw;height:2cqw;border-radius:50%;z-index:2;background:var(--ra);box-shadow:0 0 1.6cqw var(--ra)}
+html[data-cartas="crt"] .card:not(.quad,.pano) .ctop{color:#5cff8a !important;text-shadow:0 0 1cqw #5cff8a99 !important;padding-left:2.4cqw !important;padding-right:2.4cqw !important}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cstars{color:#b6ffca !important}
+html[data-cartas="crt"] .card:not(.quad,.pano,.full-art) .cart{border-radius:2.6cqw;filter:saturate(1.1) contrast(1.05);box-shadow:0 0 2cqw #3dff7a33}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cname{font-family:var(--pixel) !important;font-weight:400 !important;color:#7dff9a !important;text-shadow:0 0 1.4cqw #3dff7a !important;letter-spacing:0 !important;line-height:1.35;font-size:4.6cqw !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+html[data-cartas="crt"] .card:not(.quad,.pano) .cgroup{color:#3dd6ff !important;text-shadow:0 0 1cqw #3dd6ff88}
+html[data-cartas="crt"] .card:not(.quad,.pano,.full-art) .cdesc{color:#bfffd0 !important}
+
+/* Miniaturas del panel Personalizar */
+.mc-cartucho i{background:linear-gradient(180deg,#1d1d26 0 14%,#f4eedf 14% 86%,#d42a2a 86%) !important;border:4px solid #9d9da7 !important;border-radius:3px !important}
+.mc-synthwave i{background:radial-gradient(circle at 50% 38%,#ffe14a 0 14%,#ff2d95 26%,transparent 40%),linear-gradient(#2c0752,#07001a) !important;border:3px solid #c9cdf0 !important}
+.mc-crt i{background:repeating-linear-gradient(0deg,#0006 0 2px,transparent 2px 4px),radial-gradient(#123321,#04110a) !important;border:4px solid #2a2a30 !important;border-radius:9px/7px !important;box-shadow:inset 0 0 6px #3dff7a66}
+
+/* ===== Brillos de rareza SIEMPRE visibles (sin pasar el mouse) =====
+   Antes se apagaban si Windows tenía «reducir animaciones»; aquí se mantienen
+   y se refuerzan un poco para que plata, oro y holo se distingan desde lejos. */
+html .card.r-rare .foil{animation:gleamB 6s ease-in-out infinite !important;mix-blend-mode:screen !important;opacity:.55 !important}
+html .card.r-rare .foil::before{opacity:1 !important}
+html .card.r-epic .foil{animation:gleamB 4.8s ease-in-out infinite !important;mix-blend-mode:screen !important;opacity:.6 !important}
+html .card.r-epic .foil::after{animation:glit 2.4s ease-in-out infinite !important;opacity:1}
+html .card.r-epic .cframe{animation:haloG 3.6s ease-in-out infinite !important}
+html .card.r-legendary .foil{animation:holoB 6s ease-in-out infinite alternate !important;mix-blend-mode:color-dodge !important;opacity:.5 !important}
+html .card.r-legendary .foil::after{animation:glit 2s ease-in-out infinite !important}
+html .card.r-legendary .cframe{animation:haloH 6s linear infinite !important}
+/* holograma de fondo permanente en las legendarias (arcoíris suave que se mueve) */
+html .card.r-legendary .glare{opacity:1 !important;mix-blend-mode:overlay !important;
+  background:linear-gradient(125deg,#ff2d9555,#ffb02d44,#fff04a44,#2dff9a44,#2dd6ff55,#c02dff55,#ff2d9555) !important;background-size:300% 300% !important;animation:psHolo 7s linear infinite !important}
+@keyframes psHolo{from{background-position:0% 50%}to{background-position:300% 50%}}
+/* al pasar el mouse sigue funcionando el brillo que sigue al puntero */
+html .card.hot.r-rare .foil,html .card.hot.r-epic .foil,html .card.hot.r-legendary .foil{animation:none !important;opacity:1 !important}
+
+/* ===== Puzzles: que las piezas se vean como UNA sola lámina =====
+   Cada pieza tenía su propio halo de neón, su sombra brillante y esquinas redondeadas por dentro,
+   y eso dejaba una línea o «costura» iluminada en la unión. */
+html .slot[data-puzzle] .card{filter:none !important;animation:none !important}
+html .slot[data-puzzle] .card .cframe{animation:none !important;box-shadow:none !important;border-radius:0 !important}
+html .slot[data-puzzle] .card :is(.foil,.foil::after,.glare){animation-delay:0s !important}
+html .slot[data-puzzle] .card .foil::after{animation-delay:0s !important}
+/* sin borde de color en los lados que se tocan */
+html .slot.jl[data-puzzle] .card .cframe{inset:3.5% 0 3.5% 3.5% !important}
+html .slot.jr[data-puzzle] .card .cframe{inset:3.5% 3.5% 3.5% 0 !important}
+html .slot.q0[data-puzzle] .card .cframe{inset:3.5% 0 0 3.5% !important}
+html .slot.q1[data-puzzle] .card .cframe{inset:3.5% 3.5% 0 0 !important}
+html .slot.q2[data-puzzle] .card .cframe{inset:0 0 3.5% 3.5% !important}
+html .slot.q3[data-puzzle] .card .cframe{inset:0 3.5% 3.5% 0 !important}
+/* el marco de color (plata, oro, holo) continúa de una pieza a la otra */
+html .slot.jl[data-puzzle] .card .cface.front{background-size:200% 100% !important;background-position:0 0 !important}
+html .slot.jr[data-puzzle] .card .cface.front{background-size:200% 100% !important;background-position:100% 0 !important}
+html .slot.q0[data-puzzle] .card .cface.front{background-size:200% 200% !important;background-position:0 0 !important}
+html .slot.q1[data-puzzle] .card .cface.front{background-size:200% 200% !important;background-position:100% 0 !important}
+html .slot.q2[data-puzzle] .card .cface.front{background-size:200% 200% !important;background-position:0 100% !important}
+html .slot.q3[data-puzzle] .card .cface.front{background-size:200% 200% !important;background-position:100% 100% !important}
+/* el nombre va una sola vez (abajo a la izquierda), no repetido en cada pieza ni al medio de la imagen */
+html .slot:is(.jr,.q0,.q1,.q3)[data-puzzle] .card :is(.cname,.cgroup,.cdesc){visibility:hidden !important}
+html .slot:is(.q2,.q3)[data-puzzle] .card .ctop{visibility:hidden !important}

@@ -1,0 +1,67 @@
+/* Logros y estadísticas — mismo panel que Explorar; colores del tema (--xa) */
+#overlay .exp.lg{width:min(94vw,660px)}
+.exp-tabs small{opacity:.7;font-weight:700;margin-left:3px}
+.xchip b{font-weight:700}
+/* héroe */
+.lg-hero{display:flex;align-items:center;gap:18px;padding:16px;border-radius:18px;margin-bottom:14px;background:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--xa) 16%,transparent),transparent 60%),#00000030;border:1px solid color-mix(in srgb,var(--xa) 28%,transparent)}
+.lg-anillo{--p:0;flex:0 0 100px;height:100px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--xa) calc(var(--p)*1%),color-mix(in srgb,var(--detalle-ui,#c9d3ff) 16%,transparent) 0);box-shadow:0 0 22px color-mix(in srgb,var(--xa) 22%,transparent)}
+.lg-anillo b{display:flex;align-items:baseline;justify-content:center;padding-top:26px;box-sizing:border-box;width:80px;height:80px;border-radius:50%;background:var(--panel,#18204a);font:800 26px var(--font);color:var(--xa)}
+.lg-anillo b small{font-size:13px;margin-left:1px}
+.lg-hd{min-width:0}
+.lg-ht{font:800 28px/1 var(--font);color:var(--xa);margin-bottom:8px}
+.lg-ht span{font-size:14px;color:var(--detalle-ui,#c9d3ff);font-weight:600}
+.lg-mini{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--detalle-ui,#c9d3ff);margin-bottom:6px}
+.lg-mini b{color:var(--tinta-ui,#fff);font-size:14px}
+/* grupos de estadísticas */
+.lg-g{margin-bottom:12px;padding:12px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff12}
+.lg-g h3{margin:0 0 10px;display:flex;align-items:center;gap:8px;font:800 12px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--detalle-ui,#c9d3ff)}
+.lg-gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.lg-t{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#00000030}
+.lg-ic{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--xa) 14%,transparent)}
+.lg-t b{display:block;font:800 20px/1.05 var(--font);color:var(--xa)}
+.lg-t small{font-size:11px;color:var(--detalle-ui,#c9d3ff);line-height:1.2;display:block}
+/* barras de colección */
+.lg-rows{display:flex;flex-direction:column;gap:9px}
+.lg-row{display:grid;grid-template-columns:14px 118px 1fr 62px 38px;align-items:center;gap:8px;font-size:13px}
+.lg-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #00000040}
+.lg-rn{white-space:nowrap}
+.lg-row b{text-align:right;font-size:13px}
+.lg-row b small{opacity:.55;font-weight:600}
+.lg-row em{font-style:normal;font-size:11px;text-align:right;color:var(--detalle-ui,#c9d3ff)}
+.lg-bar{height:8px;border-radius:99px;background:#00000050;overflow:hidden;display:block}
+.lg-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--xa) 55%,#000),var(--xa))}
+/* logros */
+.lg-sum{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:12px}
+.lg-sum b{font:800 22px var(--font);color:var(--xa)}
+.lg-sum .lg-bar{flex:1}.lg-sum em{font-style:normal;font-weight:700;font-size:12px}
+.lg-seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:10px;border-radius:12px;background:#00000040;border:1px solid #ffffff12}
+.lg-seg button{padding:7px 14px;border:0;border-radius:9px;background:transparent;color:var(--detalle-ui,#c9d3ff);font:700 12px var(--font);cursor:pointer}
+.lg-seg button.on{background:color-mix(in srgb,var(--xa) 30%,transparent);color:var(--tinta-ui,#fff)}
+.lg-sh{margin:16px 0 8px;font:800 12px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--detalle-ui,#c9d3ff)}
+.lg-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.lg-bdg{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff12}
+.lg-bdg.ok{background:linear-gradient(90deg,color-mix(in srgb,var(--xa) 14%,transparent),transparent);border-color:color-mix(in srgb,var(--xa) 50%,transparent)}
+.lg-bt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.lg-bt b{font-size:13.5px;line-height:1.2}
+.lg-bt small{font-size:11.5px;line-height:1.3;color:var(--detalle-ui,#c9d3ff);opacity:.85}
+.lg-bt em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--detalle-ui,#c9d3ff)}
+.lg-bdg.ok .lg-bt em{color:var(--xa)}
+/* medalla: el aro se llena según el avance */
+.lg-m{--p:0;flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--xa) calc(var(--p)*1%),color-mix(in srgb,var(--detalle-ui,#c9d3ff) 16%,transparent) 0)}
+.lg-m i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:21px;background:var(--panel,#18204a);filter:grayscale(1);opacity:.45}
+.lg-m.ok{box-shadow:0 0 14px color-mix(in srgb,var(--xa) 40%,transparent)}
+.lg-m.ok i{filter:none;opacity:1;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--xa) 28%,var(--panel,#18204a)),var(--panel,#18204a))}
+/* secciones: medallas compactas */
+.lg-secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px 6px}
+.lg-sc{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.lg-sc .lg-m{flex-basis:46px;height:46px}.lg-sc .lg-m i{width:37px;height:37px;font-size:18px}
+.lg-sc small{font-size:10.5px;line-height:1.15;color:var(--detalle-ui,#c9d3ff);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lg-sc.ok small{color:var(--tinta-ui,#fff)}
+.lg-vacio,.lg-nota{margin:16px 0 0;text-align:center;font-size:12px;opacity:.65}
+@media(max-width:520px){
+ .lg-hero{gap:12px;padding:12px}.lg-anillo{flex-basis:78px;height:78px}.lg-anillo b{width:62px;height:62px;font-size:19px}.lg-ht{font-size:22px}
+ .lg-gt{grid-template-columns:1fr 1fr}
+ .lg-row{grid-template-columns:12px 1fr 58px;grid-template-areas:"d n b" "bar bar bar";row-gap:4px}
+ .lg-row .lg-dot{grid-area:d}.lg-row .lg-rn{grid-area:n}.lg-row b{grid-area:b}.lg-row .lg-bar{grid-area:bar;grid-column:1/-1}.lg-row em{display:none}
+ .lg-lista{grid-template-columns:1fr}
+}

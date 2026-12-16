@@ -1,0 +1,87 @@
+/* Arte de los estilos Herbario y Estampillas (imágenes creadas en Canva).
+   Se carga después de temas.css y fondos.css: sustituye los colores planos por texturas. */
+
+/* ───────── HERBARIO ───────── */
+html[data-tema="herbario"][data-fondo="base"] body{
+  background:linear-gradient(#0d1a14aa,#0d1a14cc),url("imagenes/temas/herbario-mesa.webp") center/cover fixed,#14231c}
+html[data-papel="herbario"] #book{
+  background:linear-gradient(#1b2416bb,#1b2416bb),url("imagenes/temas/herbario-tela.webp") 0 0/220px,#383e29;
+  box-shadow:0 18px 40px #0009,inset 0 0 0 1px #a7a875,inset 0 0 0 5px #2f3722aa,inset 0 0 0 6px #7c7f58}
+html[data-papel="herbario"] #book .page{
+  background:linear-gradient(#e9ecd466,#c9cfb455),url("imagenes/temas/herbario-hoja.webp") center/cover,#d5d8bd}
+html[data-papel="herbario"] #book .page.left{box-shadow:inset -26px 0 30px -20px #3b4a2a88}
+html[data-papel="herbario"] #book .page.right{box-shadow:inset 26px 0 30px -20px #3b4a2a88}
+html[data-papel="herbario"] #book .phead{border-bottom:1px solid #7f9170;box-shadow:0 2px 0 #fffbe055}
+html[data-papel="herbario"] #book .phead span{font-family:Georgia,"Cormorant Garamond",serif;letter-spacing:.2em;color:#2f4630}
+/* Casilleros vacíos: esquineros de fotografía, como una lámina de herbario montada */
+html[data-papel="herbario"] #book .slot .ghost{
+  border:1px solid #7c8d6a88;border-radius:2px;color:#3a4d34;
+  background:
+    linear-gradient(135deg,#6f805a 50%,#0000 50%) 0 0/15px 15px no-repeat,
+    linear-gradient(225deg,#6f805a 50%,#0000 50%) 100% 0/15px 15px no-repeat,
+    linear-gradient(45deg,#6f805a 50%,#0000 50%) 0 100%/15px 15px no-repeat,
+    linear-gradient(315deg,#6f805a 50%,#0000 50%) 100% 100%/15px 15px no-repeat,
+    #dfe4c866}
+html[data-papel="herbario"] #book .ghost .emoji{filter:grayscale(1) sepia(.5) brightness(.75);opacity:.3}
+
+/* ───────── ESTAMPILLAS ───────── */
+html[data-tema="estampillas"][data-fondo="base"] body{
+  background:linear-gradient(#1d121cb0,#1d121ccc),url("imagenes/temas/estampillas-mesa.webp") center/cover fixed,#2a1d29}
+html[data-papel="estampillas"] #book{
+  background:
+    radial-gradient(ellipse at 30% 20%,#ffffff14,#0000 55%),
+    repeating-linear-gradient(35deg,#0000 0 3px,#00000012 3px 4px),
+    linear-gradient(145deg,#6e1f33,#45101f 70%,#34091a);
+  box-shadow:0 18px 40px #000a,inset 0 0 0 1px #d4b27a,inset 0 0 0 6px #3a0c19,inset 0 0 0 7px #a98450}
+html[data-papel="estampillas"] #book .page{
+  background:
+    linear-gradient(#0000,#0000) padding-box,
+    radial-gradient(ellipse at 50% 40%,#fffaf0,#f3e8d2 80%) ,#f3e8d2;
+  color:#4a2e33}
+html[data-papel="estampillas"] #book .page::before{
+  content:"";position:absolute;inset:10px;pointer-events:none;border:1px solid #b9967c;outline:1px solid #d9c1a6;outline-offset:3px;border-radius:2px;
+  background:
+    radial-gradient(circle at 0 0,#e9bfc055 0 16px,#0000 17px) 0 0/50% 50% no-repeat}
+html[data-papel="estampillas"] #book .page.left{box-shadow:inset -26px 0 30px -20px #6a4a3a77}
+html[data-papel="estampillas"] #book .page.right{box-shadow:inset 26px 0 30px -20px #6a4a3a77}
+html[data-papel="estampillas"] #book .page-inner{padding:22px 30px 16px;color:#4a2e33}
+html[data-papel="estampillas"] #book .phead{border-bottom:1px solid #b9967c;font-family:Georgia,serif}
+html[data-papel="estampillas"] #book .phead span{font-family:Georgia,serif;letter-spacing:.22em;color:#6a2a3a}
+html[data-papel="estampillas"] #book .slot .ghost{
+  border:2px dotted #b9967c;border-radius:3px;background:#e9dcc3aa;color:#6a4a52}
+html[data-papel="estampillas"] #book .ghost .emoji{filter:grayscale(1) sepia(.5) brightness(.8);opacity:.3}
+
+/* Láminas con dentadura de estampilla (borde perforado) */
+html[data-cartas="estampillas"] .card:not(.quad,.pano){border-radius:1.4% / 1%}
+html[data-cartas="estampillas"] .card:not(.quad,.pano) .cface.front{
+  border-radius:1.4% / 1%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 4.8%) calc(100% - 3.45%) no-repeat,
+    radial-gradient(circle farthest-side at 50% 0,#0000 0 28%,#000 31%) 50% 0/8.333% 5.882% repeat-x,
+    radial-gradient(circle farthest-side at 50% 100%,#0000 0 28%,#000 31%) 50% 100%/8.333% 5.882% repeat-x,
+    radial-gradient(circle farthest-side at 0 50%,#0000 0 28%,#000 31%) 0 50%/8.333% 5.882% repeat-y,
+    radial-gradient(circle farthest-side at 100% 50%,#0000 0 28%,#000 31%) 100% 50%/8.333% 5.882% repeat-y;
+  mask:
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 4.8%) calc(100% - 3.45%) no-repeat,
+    radial-gradient(circle farthest-side at 50% 0,#0000 0 28%,#000 31%) 50% 0/8.333% 5.882% repeat-x,
+    radial-gradient(circle farthest-side at 50% 100%,#0000 0 28%,#000 31%) 50% 100%/8.333% 5.882% repeat-x,
+    radial-gradient(circle farthest-side at 0 50%,#0000 0 28%,#000 31%) 0 50%/8.333% 5.882% repeat-y,
+    radial-gradient(circle farthest-side at 100% 50%,#0000 0 28%,#000 31%) 100% 50%/8.333% 5.882% repeat-y}
+html[data-cartas="estampillas"] .card.land:not(.quad,.pano) .cface.front{
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 4.8%) calc(100% - 3.45%) no-repeat,
+    radial-gradient(circle farthest-side at 50% 0,#0000 0 28%,#000 31%) 50% 0/8.333% 11.67% repeat-x,
+    radial-gradient(circle farthest-side at 50% 100%,#0000 0 28%,#000 31%) 50% 100%/8.333% 11.67% repeat-x,
+    radial-gradient(circle farthest-side at 0 50%,#0000 0 28%,#000 31%) 0 50%/8.333% 12.5% repeat-y,
+    radial-gradient(circle farthest-side at 100% 50%,#0000 0 28%,#000 31%) 100% 50%/8.333% 12.5% repeat-y;
+  mask:
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 4.8%) calc(100% - 3.45%) no-repeat,
+    radial-gradient(circle farthest-side at 50% 0,#0000 0 28%,#000 31%) 50% 0/8.333% 11.67% repeat-x,
+    radial-gradient(circle farthest-side at 50% 100%,#0000 0 28%,#000 31%) 50% 100%/8.333% 11.67% repeat-x,
+    radial-gradient(circle farthest-side at 0 50%,#0000 0 28%,#000 31%) 0 50%/8.333% 12.5% repeat-y,
+    radial-gradient(circle farthest-side at 100% 50%,#0000 0 28%,#000 31%) 100% 50%/8.333% 12.5% repeat-y}
+
+/* Estampillas: pie y subtítulo legibles sobre marfil */
+html[data-papel="estampillas"] #book .pfoot{color:#6a4a52}
+html[data-papel="estampillas"] #book .pfoot .done{color:#3d6b45}
+html[data-papel="estampillas"] #book .phead small{color:#7a5a60}

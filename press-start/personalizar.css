@@ -1,0 +1,49 @@
+/* Panel «Personalizar el álbum» */
+.modal.modal-pers{max-width:min(96vw,760px);padding:16px 20px;display:flex;flex-direction:column;overflow:hidden}
+.pers{display:flex;flex-direction:column;min-height:0;flex:1}
+.pers .row{flex:none}
+.pers h2{margin:0 0 8px;flex:none}
+.pv{--ph:clamp(120px,27dvh,215px);position:relative;height:calc(var(--ph) + 30px);flex:none;border-radius:12px;overflow:hidden;display:grid;place-items:center;
+  box-shadow:inset 0 0 0 1px #ffffff22,0 6px 18px #0008}
+.pv-book{display:flex;gap:0;padding:7px;border-radius:9px;box-shadow:0 10px 24px #000b,inset 0 0 0 1px #ffffff33}
+.pv-page{position:relative;width:calc(var(--ph)*.95);height:var(--ph);background-size:cover;background-position:center;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.pv-page:first-child{border-radius:6px 0 0 6px;box-shadow:inset -14px 0 18px -12px #0006}
+.pv-page:last-child{border-radius:0 6px 6px 0;box-shadow:inset 14px 0 18px -12px #0006;flex-direction:column}
+html[data-papel="clasico"] .pv-page{background-blend-mode:normal}
+.pv-card{width:calc(var(--ph)*.38);flex:none;pointer-events:none}
+.pv-page:first-child .pv-card{width:calc(var(--ph)*.52)}
+.pv-card .card{transform:none!important}
+.pv-back .cface.back{transform:none;position:absolute;inset:0;backface-visibility:visible;-webkit-backface-visibility:visible}
+.pv-back .card{position:relative}
+.pv-card.pv-land{width:calc(var(--ph)*.52)}
+.pers-nota{flex:none;margin:6px 0 6px;font-size:12px;opacity:.7;text-align:center}
+.pers-scroll{flex:1;min-height:90px;overflow:auto;padding-right:6px;margin-bottom:10px}
+.pers-sec{margin:0 0 14px}
+.pers-sec h3{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#f2c14e}
+.pers-ayuda{margin:2px 0 8px;font-size:12px;opacity:.7}
+.pers-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.pt{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px;border-radius:10px;cursor:pointer;
+  background:#ffffff0d;border:1px solid #ffffff2a;color:inherit;font:inherit;text-align:center}
+.pt:hover{background:#ffffff1c}
+.pt.on{border-color:#f2c14e;background:#f2c14e22;box-shadow:0 0 0 2px #f2c14e66}
+.pt b{font-size:12px;font-weight:700;line-height:1.15}
+.pt-img{position:relative;display:grid;place-items:center;height:62px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px #0006}
+.pt-sheet{position:absolute;inset:14% 18%;background-size:cover;background-position:center;border-radius:3px;box-shadow:0 2px 6px #0009}
+.pt-dorso{width:44px;height:100%;background-size:100% 100%;background-repeat:no-repeat}
+/* miniaturas de los estilos de lámina */
+.mc{background:#1b2236}
+.mc i{display:block;width:40px;height:56px;border-radius:5px;box-shadow:0 2px 6px #000a}
+.mc-clasico i{background:linear-gradient(180deg,#8ab0c8 0 55%,#7a5a3a 55%);border:3px solid #c58f25}
+.mc-herbario i{background:linear-gradient(180deg,#6f9468 0 62%,#ede9d3 62% 78%,#25463b 78%);border:3px solid #abac7d;border-radius:2px;background-color:#25463b}
+.mc-estampillas i{background:linear-gradient(180deg,#9cc0d6 0 60%,#eadbc6 60%);border:3px dotted #f2e9d8;border-radius:2px;outline:2px solid #eadbc6;outline-offset:-3px;
+  clip-path:none}
+@media (max-width:560px){.pers-tiles{grid-template-columns:repeat(2,1fr)}}
+.mc-navegante i{background:linear-gradient(180deg,#6f9ec4 0 55%,#0b2038 55%);border:3px solid #c9a44c;border-radius:4px;position:relative}
+.mc-navegante i::after{content:"";position:absolute;left:-5px;right:-5px;top:56%;height:10px;background:linear-gradient(90deg,#8a6a22,#f2dc8e,#8a6a22);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.mc-altiplano i{width:38px;height:54px;border:0;border-radius:3px;position:relative;background:linear-gradient(150deg,#e2b183,#c27a46 45%,#a45e30);box-shadow:0 2px 6px #000a,inset 0 0 0 1px #ffffff55}
+.mc-altiplano i::after{content:"";position:absolute;inset:4px;background:linear-gradient(180deg,#7fb0cf 0 58%,#2a120b 58%);outline:1.5px solid #e0a526;outline-offset:1px;
+  clip-path:polygon(0 0,100% 0,100% 62%,86% 62%,86% 74%,68% 74%,68% 88%,32% 88%,32% 74%,14% 74%,14% 62%,0 62%,0 100%,100% 100%)}
+.mc-patagonia i{background:linear-gradient(180deg,#8ab7d6 0 62%,#eef5fa 62%);border:1px solid #9fbfd6;border-radius:3px;
+  clip-path:none;position:relative}
+.mc-patagonia i::after{content:"";position:absolute;left:0;right:0;top:50%;height:8px;background:#eef5fa;clip-path:polygon(0 100%,12% 20%,25% 80%,40% 0,55% 80%,70% 10%,85% 70%,100% 20%,100% 100%)}

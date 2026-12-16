@@ -1,0 +1,45 @@
+/* Arte completo (4★) y puzzles: la imagen NO se toca. Cada tema solo cambia cómo se ven y dónde van el número y las estrellas.
+   Va después de temas.css y temas-nuevos.css. El clásico conserva el diseño base. */
+
+/* ═════ HERBARIO · etiquetas pequeñas de herbario: número crema, estrellas verdes ═════ */
+html[data-cartas="herbario"] .card.full-art{
+  & .ctop{font:italic 700 3.5cqw/1 Georgia,"Times New Roman",serif}
+  & .ctop span:first-child{background:#efe9cf;color:#2f4630;padding:1cqw 2cqw;border-radius:.6cqw;text-shadow:none;letter-spacing:.1em;box-shadow:0 1px 3px #0006}
+  & .cstars{background:#2f4630e6;color:#eee7b0;padding:1cqw 1.8cqw;border-radius:.6cqw;text-shadow:none}
+}
+
+/* ═════ ESTAMPILLAS · valor facial grande a la derecha, estrellas a la izquierda ═════ */
+html[data-cartas="estampillas"] .card.full-art{
+  & .ctop{flex-direction:row-reverse;align-items:flex-start}
+  & .ctop span:first-child{font:700 7cqw/1 Georgia,serif;color:#fff2de;letter-spacing:-.03em;text-shadow:0 1px 8px #000b}
+  & .cstars{color:#ffe7a8;font-size:3.2cqw;letter-spacing:.05em;text-shadow:0 1px 4px #000}
+}
+html[data-cartas="estampillas"] .card.full-art:is(.pano,.quad) .ctop span:first-child{font-size:5cqw}
+
+/* ═════ NAVEGANTE · placa de latón para el número, placa marina para las estrellas ═════ */
+html[data-cartas="navegante"] .card.full-art{
+  & .ctop{justify-content:center;gap:2.4cqw;font:700 3.2cqw/1 "Palatino Linotype","Book Antiqua",Palatino,serif;font-variant:small-caps}
+  & .ctop span:first-child{background:linear-gradient(135deg,#7a5a1e,#f2dc8e 30%,#b08d3c 55%,#ecd486 78%,#7a5a1e);color:#0b2038;padding:1cqw 2.4cqw;border-radius:.8cqw;text-shadow:none;letter-spacing:.06em;box-shadow:0 1px 4px #0009}
+  & .cstars{background:#0b2038e0;color:#ffe58a;padding:1cqw 2cqw;border-radius:.8cqw;border:1px solid #c9a44c;text-shadow:none}
+}
+
+/* ═════ ALTIPLANO · plaquetas de piedra con esquinas escalonadas, apiladas a la derecha ═════ */
+html[data-cartas="altiplano"] .card.full-art{
+  & .ctop{flex-direction:column;align-items:flex-end;gap:1.4cqw;font:900 3cqw/1 "Arial Black",Impact,system-ui,sans-serif;text-transform:uppercase}
+  & .ctop span:first-child,& .cstars{background:#2a120b;color:#ffe08a;padding:1cqw 2cqw;text-shadow:none;letter-spacing:.06em;
+    clip-path:polygon(0 .8cqw,.8cqw .8cqw,.8cqw 0,calc(100% - .8cqw) 0,calc(100% - .8cqw) .8cqw,100% .8cqw,100% calc(100% - .8cqw),calc(100% - .8cqw) calc(100% - .8cqw),calc(100% - .8cqw) 100%,.8cqw 100%,.8cqw calc(100% - .8cqw),0 calc(100% - .8cqw))}
+}
+
+/* ═════ PATAGONIA · píldoras azul glaciar con tipografía de coordenadas; estrellas a la izquierda ═════ */
+html[data-cartas="patagonia"] .card.full-art{
+  & .ctop{justify-content:flex-start;gap:1.6cqw;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em}
+  & .ctop span{background:#10304ad9;color:#fff;padding:1cqw 1.9cqw;border-radius:1.4cqw;text-shadow:none;font-size:3.1cqw}
+}
+
+/* Brillo holográfico de las 4★: igual de intenso que en el diseño clásico (90 %) en todos los temas */
+html:is([data-cartas="herbario"],[data-cartas="estampillas"],[data-cartas="navegante"],[data-cartas="altiplano"],[data-cartas="patagonia"]) .card.full-art.r-legendary .foil{opacity:.9}
+/* Destello holográfico que recorre toda la lámina (borde incluido), como en el clásico */
+html:is([data-cartas="herbario"],[data-cartas="estampillas"],[data-cartas="navegante"],[data-cartas="altiplano"],[data-cartas="patagonia"]) .card.full-art.r-legendary:not(.quad):not(.pano) .cface.front::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
+  background:linear-gradient(115deg,#0000 15%,#ff2d9577 28%,#ffe03a77 38%,#2dff9a77 48%,#2db8ff77 58%,#a02dff77 68%,#0000 82%);
+  background-size:300% 300%;background-position:0% 50%;animation:holo 5s ease-in-out infinite alternate;mix-blend-mode:color-dodge;opacity:.75}

@@ -1,0 +1,19 @@
+/* Nombres que se ajustan (mejoras.js) */
+.cname{font-size:calc(9.4cqw*var(--fit,1))}
+.card.land .cname{font-size:calc(5.2cqw*var(--fit,1))!important}
+/* Botones de iconos más cómodos de tocar en celulares y tabletas */
+@media(pointer:coarse){.ibtn{min-width:36px;min-height:40px}}
+
+/* Nota de cierre de página (p. ej. «De norte a sur»): en los temas de papel claro va sin recuadro oscuro,
+   con el mismo color que los títulos de la página y dos filetes finos arriba y abajo */
+html[data-papel="estampillas"] .page-closing-note{--tn:#6a2a3a;--tf:#b9967c}
+html[data-papel="herbario"]    .page-closing-note{--tn:#2f4630;--tf:#7f9170}
+html[data-papel="navegante"]   .page-closing-note{--tn:#13304f;--tf:#8a7a52}
+html[data-papel="altiplano"]   .page-closing-note{--tn:#7a2d18;--tf:#a2432b}
+html[data-papel="patagonia"]   .page-closing-note{--tn:#1c3d5a;--tf:#7fa0b8}
+html:is([data-papel="estampillas"],[data-papel="herbario"],[data-papel="navegante"],[data-papel="altiplano"],[data-papel="patagonia"]) .page-closing-note{
+  background:none;color:var(--tn);border-radius:0;border-block:1px solid var(--tf)}
+html:is([data-papel="estampillas"],[data-papel="herbario"],[data-papel="navegante"],[data-papel="altiplano"],[data-papel="patagonia"]) .page-closing-note strong{font-family:Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+
+/* Accesibilidad: contorno visible al navegar con teclado */
+:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid #ffe8a3;outline-offset:2px}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Álbum de láminas coleccionables de los videojuegos: consolas, clásicos, personajes, creadores, esports y más. Abre sobres, pega láminas y completa el álbum.">
+<meta name="theme-color" content="#0d1226">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PRESS START · Laminitas">
+<meta property="og:description" content="Abre sobres, pega láminas y completa el álbum coleccionable de los videojuegos.">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<title>PRESS START · Laminitas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="carga.css?v=vj1">
+<link rel="preload" as="image" href="imagenes/portada-pressstart.jpg">
+<link rel="stylesheet" href="style.css?v=vj1">
+<link rel="stylesheet" href="extras.css?v=20261208a">
+<link rel="stylesheet" href="fx.css?v=20261204hojaentera">
+<link rel="stylesheet" href="hud.css?v=20261203l">
+<link rel="stylesheet" href="portada.css?v=vj1">
+<link rel="stylesheet" href="intercambio.css?v=20261211acceso1">
+<link rel="stylesheet" href="brillos.css?v=20261204portadafoil">
+<link rel="stylesheet" href="retratos.css?v=2">
+<link rel="stylesheet" href="cuenta.css?v=2">
+<link rel="stylesheet" href="temas.css?v=5">
+<link rel="stylesheet" href="dorsos.css?v=6">
+<link rel="stylesheet" href="fondos.css?v=1">
+<link rel="stylesheet" href="temas-arte.css?v=3">
+<link rel="stylesheet" href="temas-nuevos.css?v=17">
+<link rel="stylesheet" href="fullart-temas.css?v=7">
+<link rel="stylesheet" href="personalizar.css?v=6">
+<link rel="stylesheet" href="sobre.css?v=18">
+<link rel="stylesheet" href="mejoras.css?v=3">
+<link rel="stylesheet" href="canje.css?v=20261212candado">
+<link rel="stylesheet" href="subastas.css?v=20261207tuto">
+<link rel="stylesheet" href="explorar.css?v=2">
+<link rel="stylesheet" href="misiones.css?v=2">
+<link rel="stylesheet" href="logros.css?v=4">
+<link rel="stylesheet" href="movil.css?v=4">
+<link rel="stylesheet" href="chapitas.css?v=ps1">
+<link rel="stylesheet" href="minijuegos.css?v=ps4">
+<link rel="stylesheet" href="arcade.css?v=8">
+<link rel="stylesheet" href="estilos-laminas.css?v=ps6">
+<script>
+/* PRESS START: el libro siempre es neón; se eligen el estilo de las láminas y el dorso */
+const estilosAlbum = ['clasico'];
+let aspectoAlbum = {};
+const cartasAlbum = ['gameboy','cartucho','synthwave','crt'];
+const dorsosAlbum = ['clasico','herbario','estampillas'];
+const fondosAlbum = [];
+function aplicarTemaAlbum(tema, papel, cartas, dorso, fondo) {
+  const base = 'clasico';
+  aspectoAlbum = {tema:base, papel:'', cartas:cartasAlbum.includes(cartas) ? cartas : '', dorso:dorsosAlbum.includes(dorso) ? dorso : '', fondo:''};
+  Object.assign(document.documentElement.dataset, {tema:base, papel:base, cartas:aspectoAlbum.cartas || base, dorso:aspectoAlbum.dorso || base, fondo:'base'});
+}
+try {
+  const guardado = JSON.parse(localStorage.getItem('pressstart-aspecto') || '{}') || {};
+  aplicarTemaAlbum(guardado.tema || localStorage.getItem('pressstart-tema'), guardado.papel, guardado.cartas, guardado.dorso, guardado.fondo);
+} catch { aplicarTemaAlbum(); }
+</script>
+</head>
+<body>
+<div id="carga" role="status" aria-live="polite">
+  <div class="carga-libro" aria-hidden="true"><div class="carga-marco"><b>PRESS START</b><i></i><span>ÁLBUM DE LOS VIDEOJUEGOS</span><small>EDICIÓN I</small></div></div>
+  <div class="carga-pie"><div class="carga-barra" aria-hidden="true"><i></i></div><p>Preparando tu álbum…</p></div>
+</div>
+<script>
+/* Si algo falla al cargar, la portada no se queda pegada para siempre. */
+window.albumCarga = {
+  avance(parte, texto) {
+    const el = document.getElementById('carga');
+    if (!el) return;
+    el.style.setProperty('--avance', parte);
+    if (texto) el.querySelector('p').textContent = texto;
+  },
+  listo() {
+    const el = document.getElementById('carga');
+    if (!el) return;
+    this.avance(1);
+    setTimeout(() => el.classList.add('fuera'), 150);
+    setTimeout(() => el.remove(), 700);
+  }
+};
+setTimeout(() => window.albumCarga.listo(), 30000);
+</script>
+<header id="top">
+  <div class="brand" id="brand" title="Portada e índice" style="cursor:pointer"><span class="logo">▶</span><div><h1>PRESS START</h1><small>Laminitas</small></div></div>
+  <div class="progress"><div class="pbar"><i id="pfill"></i></div><span id="ptext">…</span></div>
+  <div class="actions">
+    <button id="chapitasJump" type="button" class="chap-control" aria-label="Chapitas" title="Vitrina de chapitas" aria-pressed="false"><span class="chap-control-coin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="7.6" stroke="currentColor" stroke-width=".6" opacity=".65"/><path d="m12 6.6 1.64 3.3 3.64.53-2.64 2.57.62 3.63-3.26-1.71-3.26 1.71.62-3.63-2.64-2.57 3.64-.53L12 6.6Z" fill="currentColor"/></svg></span><span class="chap-control-text" aria-hidden="true">Chapitas</span></button>
+    <button id="packBtn" class="packbtn" title="Abrir sobre"><span class="mini-pack"></span><b id="packCount">0</b><small id="packTimer"></small></button>
+    <button id="godpackBtn" class="packbtn" title="Abrir Godpack regalado" aria-label="Abrir Godpack regalado" hidden><span aria-hidden="true" style="color:#d5a5ff;font-size:18px">✦</span><b id="godpackCount">0</b></button>
+    <button id="goldBtn" class="packbtn gold" title="Sobre dorado" hidden><span class="mini-pack"></span><b id="goldCount">0</b></button>
+    <div class="igroup">
+    <button id="statsBtn" class="ibtn" title="Logros y estadísticas">🏅</button>
+    <button id="listBtn" class="ibtn" title="Mi álbum: faltantes">📋</button>
+    <button id="quizBtn" class="ibtn" title="Quiz del día">🧠<i id="qdot" hidden></i></button>
+    <button id="arcadeBtn" class="ibtn" title="Sala Arcade: minijuegos que dan sobres">🕹️</button>
+    <button id="missionsBtn" class="ibtn" title="Misiones">📜<i id="mdot" hidden></i></button>
+    </div>
+    <div class="igroup">
+    <button id="musicBtn" class="ibtn" title="Música ambiente">🎵</button>
+    <button id="soundBtn" class="ibtn" title="Sonido">🔊</button>
+    <button id="cuentaBtn" class="ibtn" type="button" title="Mi cuenta" aria-label="Mi cuenta" hidden>👤</button>
+    <button id="menuBtn" class="ibtn" title="Opciones del álbum" aria-label="Opciones del álbum">⚙</button>
+    </div>
+  </div>
+</header>
+
+<nav id="tabs"></nav>
+
+<main id="stage">
+  <button id="prev" class="nav" aria-label="Página anterior">‹</button>
+  <div id="book">
+    <div id="pageL" class="page left"></div>
+    <div id="pageR" class="page right"></div>
+    <div class="spine"></div>
+  </div>
+  <button id="next" class="nav" aria-label="Página siguiente">›</button>
+</main>
+<div id="pageInfo"></div>
+
+<footer id="tray">
+  <div class="tray-head">
+    <span id="trayInfo">Láminas por pegar</span>
+    <div class="trayBtns">
+      <button id="stickAll" class="btn small">✦ Pegar todo</button>
+      <button id="recycle" class="btn small ghost">♻ Canjear repetidas</button>
+      <button id="candado" class="btn small ghost" type="button" title="Elige láminas que nunca se canjean, intercambian ni subastan">🔒 Proteger</button>
+      <button id="trade" class="btn small ghost">🔄 Repetidas e intercambios</button>
+      <button id="vincularAlbum" class="btn small ghost" type="button" hidden>Vincular mi álbum</button>
+    </div>
+  </div>
+  <button id="subBtn" class="btn small" type="button" hidden></button>
+  <button id="quiltroBtn" class="btn small" type="button" title="Juega Quiltro: a veces los enemigos sueltan sobres para tu álbum" hidden>🐕 Quiltro</button>
+  <div id="trayList"></div>
+</footer>
+
+<div id="overlay" hidden></div>
+<div id="toasts"></div>
+<script src="cards.js?v=bio1"></script>
+<dialog id="cuentaDialog" aria-labelledby="cuentaTitulo">
+  <h2 id="cuentaTitulo">Mi cuenta</h2>
+  <p id="cuentaDetalle"></p>
+  <form id="cuentaForm">
+    <fieldset>
+      <label>Correo <input name="email" type="email" autocomplete="email" required></label>
+      <label id="cuentaClave">Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="row">
+        <button class="btn" id="cuentaEnviar" type="submit">Entrar</button>
+        <button class="btn ghost" id="cuentaGoogle" type="button">Continuar con Google</button>
+      </div>
+    </fieldset>
+  </form>
+  <p id="cuentaEstado" role="status" aria-live="polite"></p>
+  <div class="row" id="cuentaAcciones"></div>
+</dialog>
+<template id="albumScripts">
+<script src="misiones.js?v=1"></script>
+<script src="reintento.js?v=1"></script>
+<script src="notas-pagina.js?v=ps1"></script>
+<script src="game.js?v=ps6"></script>
+<script src="canje.js?v=20261212candado"></script>
+<script src="personalizar.js?v=ps2"></script>
+<script src="preguntas.js?v=ps1"></script>
+<script src="quiz.js?v=ps2"></script>
+<script src="intercambio.js?v=20261211acceso1"></script>
+<script src="candado.js?v=20261212candado"></script>
+<script src="trade-access.js?v=ps2"></script>
+<script src="subastas.js?v=20261211acceso1"></script>
+<script src="online.js?v=ps2"></script>
+<script src="extras.js?v=ps5"></script>
+<script src="fx.js?v=20261204hojaentera"></script>
+<script src="hud.js?v=20261203l"></script>
+<script src="musica.js?v=ps2"></script>
+<script src="giro.js?v=5"></script>
+<script src="mejoras.js?v=6"></script>
+<script src="explorar.js?v=3"></script>
+<script src="movil.js?v=1"></script>
+<script src="chapitas-data.js?v=ps1"></script>
+<script src="chapitas.js?v=ps1"></script>
+<script src="regalos.js?v=ps1"></script>
+<script src="minijuegos.js?v=ps10"></script>
+<script src="album-final.js?v=3"></script>
+</template>
+<script src="firebase-config.js?v=20261204cuentas-activas"></script>
+<script src="cuenta.js?v=ps1"></script>
+</body>
+</html>
+

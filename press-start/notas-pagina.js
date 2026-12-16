@@ -1,0 +1,28 @@
+/* Textos que cierran las páginas de 4 láminas, en el espacio libre (uno por sección). */
+const PS_NOTAS={
+ "Compañías":["Detrás de cada logo","Cada compañía empezó como un grupo pequeño con una idea. Algunas nacieron en un garaje y hoy tienen miles de trabajadores."],
+ "Clásicos de Todas las Épocas":["Clásicos que no envejecen","Un clásico es un juego al que se vuelve una y otra vez, aunque pasen los años y cambien las consolas."],
+ "Los Orígenes":["Antes de los gráficos","Los primeros juegos de computador eran puro texto: había que imaginar las cuevas, los caminos y los monstruos."],
+ "Arcade de Leyenda":["Una ficha más","En los locales de arcade se aprendía mirando a los mejores jugar, y se competía por dejar tus iniciales en la tabla."],
+ "Clásicos de 8 Bits":["Pocos colores, mucha imaginación","Con apenas un puñado de colores y sonidos simples, los juegos de 8 bits crearon personajes que siguen vigentes."],
+ "Clásicos de 32 y 64 Bits":["El salto al 3D","Las consolas de 32 y 64 bits llevaron los juegos al 3D, y los creadores tuvieron que inventar cómo mover la cámara."],
+ "Juegos de los 2010":["Una década de mundos enormes","En los 2010 convivieron superproducciones gigantes y juegos independientes hechos por muy pocas personas."],
+ "Mundo Mario":["Mario hace de todo","Además de saltar, Mario ha sido doctor, tenista, piloto, árbitro y héroe de juegos de rol."],
+ "Mundo Pokémon":["¡Hay que atraparlos!","Desde 1996, Pokémon ha llegado a juegos, anime, cartas y celulares. Es la franquicia de entretenimiento más grande del mundo."],
+ "Terror":["Con las luces apagadas","Los juegos de terror juegan con lo que no se ve: un ruido, una puerta entreabierta o la linterna que se queda sin pilas."],
+ "Juegos de Pelea":["Uno contra uno","Los juegos de pelea se aprenden en años: combos, tiempos exactos y leer lo que hará el rival."],
+ "Mundos Abiertos":["Ir a donde quieras","En un mundo abierto puedes ignorar la misión principal y perderte explorando por horas."],
+ "Plataformas y Aventura":["Saltar, trepar y explorar","Las aventuras de acción mezclan combate, exploración y puzles, con escenas dignas de una película."],
+ "Estrategia":["Pensar antes de mover","En la estrategia gana quien planifica mejor: cada recurso, cada unidad y cada turno cuentan."],
+ "En el Celular":["Un juego en el bolsillo","Los celulares convirtieron en jugadores a millones de personas que nunca habían tenido una consola."],
+ "Los Que Nunca Fueron":["Lo que pudo ser","Muchos juegos se cancelan antes de salir. Algunos se conocen solo por fotos, demos filtradas o prototipos."],
+ "Música de Videojuegos":["Melodías que se quedan","La música de los videojuegos hoy se toca en grandes orquestas sinfónicas de todo el mundo."],
+ "Más Creadores":["Las personas detrás","Cada juego es obra de artistas, programadores, músicos y guionistas que trabajan durante años."],
+ "Esports: Leyendas":["Gloria en el escenario","Los mejores jugadores entrenan tantas horas como un deportista y llenan estadios con sus partidas."],
+ "Streamers y Youtubers":["Jugar frente a todos","Ver jugar a otros se volvió un entretenimiento en sí mismo, con transmisiones que siguen millones de personas."],
+ "Speedrun y Récords":["Contra el reloj","Los speedrunners estudian cada juego cuadro por cuadro para ganar unas milésimas de segundo."],
+ "Biblioteca Wii, PS3 y Xbox 360":["La era HD","Con la Wii, la PS3 y la Xbox 360 llegaron la alta definición, los logros y el juego en línea para todos."],
+ "Biblioteca PS4, Xbox One y Switch":["Jugar en todas partes","La Switch permitió llevar los juegos grandes de la tele a la mano, y el juego cruzado unió consolas rivales."],
+ "Biblioteca de Hoy":["Continuará...","Esta página sigue escribiéndose: cada año salen nuevos juegos que algún día serán clásicos."],
+ "Clásicos del PC":["La era del disquete","Los juegos de PC llegaban en cajas grandes, con manuales gruesos y varios disquetes o CD para instalar."]
+};

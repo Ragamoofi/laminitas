@@ -1,0 +1,273 @@
+/* PRESS START · tema arcade: pixeles, neón y pantallas de tubo.
+   Va al final de todas las hojas para ganarle a los temas heredados del álbum de Chile. */
+:root{
+  --neon-c:#2ef2ff; --neon-m:#ff3fd2; --neon-y:#fff36b; --neon-v:#8a5cff; --neon-g:#4dff9a;
+  --gold:#fff36b; --gold2:#fff6a8; --ink:#07061c;
+  --font:'Pixelify Sans','VT323',system-ui,sans-serif;
+  --pixel:'Press Start 2P','Pixelify Sans',monospace;
+}
+
+/* ---------- Fondo: noche con grilla de neón ---------- */
+html body{
+  background:
+    linear-gradient(transparent 62%, #ff3fd210 62%, transparent 100%),
+    repeating-linear-gradient(90deg, #2ef2ff14 0 1px, transparent 1px 64px),
+    radial-gradient(ellipse at 50% 115%, #ff3fd255 0, transparent 55%),
+    radial-gradient(ellipse at 50% -10%, #3b1d8f 0, #0d0a2b 55%, #05041a 100%) !important;
+  background-attachment: fixed !important;
+  color:#eae6ff;
+}
+html body::before{ /* estrellas pixel */
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.55;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.5px),
+    radial-gradient(#2ef2ff 1px, transparent 1.5px),
+    radial-gradient(#ff3fd2 1px, transparent 1.5px);
+  background-size: 97px 89px, 151px 137px, 211px 193px;
+  background-position: 0 0, 40px 60px, 120px 30px;
+}
+html body::after{ /* líneas de TV antigua, muy suaves */
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:999;
+  background: repeating-linear-gradient(0deg, #0000 0 2px, #0000000d 2px 3px);
+}
+#top,#tabs,#stage,#pageInfo,#tray{position:relative;z-index:1}
+
+/* ---------- Barra de arriba ---------- */
+html #top{ border-bottom:2px solid #2ef2ff55; box-shadow:0 2px 18px #2ef2ff33; background:linear-gradient(#0b0830f0,#0b083000); }
+html .brand h1{ font-family:var(--pixel) !important; font-size:clamp(13px,2.2vw,20px) !important; letter-spacing:0 !important; color:var(--neon-y) !important;
+  text-shadow:2px 2px 0 var(--neon-m), 4px 4px 0 #2a0a55, 0 0 14px #fff36b66 !important; background:none !important; -webkit-text-fill-color:currentColor !important; }
+html .brand small{ font-family:var(--font) !important; color:var(--neon-c) !important; letter-spacing:.25em !important; text-transform:uppercase; text-shadow:0 0 8px #2ef2ff88; }
+html .brand .logo{ color:var(--neon-g) !important; text-shadow:0 0 10px var(--neon-g),0 0 22px var(--neon-g); animation:ps-blink 1.1s steps(2,end) infinite; }
+@keyframes ps-blink{50%{opacity:.25}}
+html .pbar{ background:#1a1440 !important; border:2px solid #2ef2ff88 !important; border-radius:0 !important; box-shadow:0 0 10px #2ef2ff44; image-rendering:pixelated; }
+html #pfill{ border-radius:0 !important; background:repeating-linear-gradient(90deg,var(--neon-g) 0 8px,#2bd67a 8px 10px) !important; box-shadow:0 0 10px var(--neon-g) !important; }
+html #ptext{ font-family:var(--pixel); font-size:10px; color:var(--neon-g); text-shadow:0 0 6px var(--neon-g); }
+html .ibtn{ border-radius:6px !important; background:#140f3a !important; border:2px solid #8a5cff88 !important; box-shadow:0 0 0 #0000, inset 0 -3px 0 #0007 !important; }
+html .ibtn:hover{ border-color:var(--neon-c) !important; box-shadow:0 0 12px #2ef2ff88 !important; }
+html .igroup{ background:#0c0930aa !important; border:1px solid #2ef2ff33 !important; }
+html .packbtn{ border-radius:8px !important; background:linear-gradient(#3a0f6e,#1d0a44) !important; border:2px solid var(--neon-m) !important; box-shadow:0 0 14px #ff3fd277, inset 0 -4px 0 #0006 !important; }
+html .packbtn b{ font-family:var(--pixel); font-size:13px; color:var(--neon-y); }
+html .packbtn.ready{ animation:ps-glow 1.4s ease-in-out infinite; }
+@keyframes ps-glow{50%{box-shadow:0 0 26px var(--neon-m),0 0 6px #fff inset}}
+
+/* ---------- Pestañas de secciones ---------- */
+html .tab{ font-family:var(--font) !important; font-size:13px !important; border-radius:4px !important; background:#120d36 !important; border:2px solid #2ef2ff44 !important; color:#cfe9ff !important; }
+html .tab:hover{ border-color:var(--neon-c) !important; box-shadow:0 0 10px #2ef2ff66; }
+html .tab.on{ background:linear-gradient(#ff3fd2,#9b1fae) !important; color:#fff !important; border-color:#ffb3f0 !important; box-shadow:0 0 16px #ff3fd2aa !important; text-shadow:1px 1px 0 #4a0a55; }
+html .tab.done::after{ color:var(--neon-g) !important; text-shadow:0 0 6px var(--neon-g); }
+html .tab.special{ background:linear-gradient(#5b3dff,#2a1a99) !important; border-color:var(--neon-y) !important; }
+
+/* ---------- El libro: dos pantallas de tubo ---------- */
+html #book .page, html .page{
+  background:
+    repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 40%, #1e1757 0, #120d3a 60%, #0a0726 100%) !important;
+  color:#eae6ff !important;
+  border:2px solid #2ef2ff66 !important;
+}
+html .page.left{ border-radius:14px 2px 2px 14px !important; box-shadow:0 0 22px #2ef2ff44, inset 0 0 40px #000a, inset -18px 0 24px -14px #000 !important; border-color:#2ef2ff88 !important; }
+html .page.right{ border-radius:2px 14px 14px 2px !important; box-shadow:0 0 22px #ff3fd244, inset 0 0 40px #000a, inset 18px 0 24px -14px #000 !important; border-color:#ff3fd288 !important; }
+html .spine{ background:linear-gradient(var(--neon-c),var(--neon-m)) !important; width:3px !important; box-shadow:0 0 12px var(--neon-v); }
+html .leaf .lf{ background:radial-gradient(ellipse at 50% 40%,#1e1757,#0a0726) !important; }
+html .phead{ border-bottom:2px dashed #ff3fd277 !important; }
+html .phead span{ font-family:var(--pixel) !important; font-size:clamp(9px,1.05vw,13px) !important; letter-spacing:0 !important; color:var(--neon-c) !important; text-shadow:0 0 8px #2ef2ffaa, 2px 2px 0 #10083a; }
+html .phead small{ font-family:var(--font) !important; color:#c9b8ff !important; opacity:.9 !important; font-size:12px !important; }
+html .pfoot{ font-family:var(--font) !important; color:#a99bff !important; }
+html .pfoot .done{ color:var(--neon-g) !important; text-shadow:0 0 6px var(--neon-g); }
+
+/* Huecos vacíos: cartucho apagado */
+html .slot .ghost{
+  background: repeating-linear-gradient(45deg,#ffffff05 0 6px,transparent 6px 12px), #0c0930 !important;
+  border:2px dashed #8a5cff88 !important; border-radius:8px !important; box-shadow:inset 0 0 18px #0009 !important; color:#b9a8ff !important;
+}
+html .ghost span{ font-family:var(--pixel) !important; font-size:calc(var(--sw)*.13) !important; color:#6f5cc7; opacity:.9 !important; }
+html .ghost em{ font-family:var(--font) !important; color:#a99bff; }
+html .ghost .emoji{ filter:grayscale(1) brightness(1.4) opacity(.18) !important; }
+html .slot.target .ghost{ border-color:var(--neon-g) !important; box-shadow:0 0 16px #4dff9a88, inset 0 0 18px #0009 !important; animation:ps-glow 1s infinite; }
+
+/* ---------- Láminas: marco según rareza ---------- */
+html .cface.front{ background:linear-gradient(145deg,#2ef2ff,#1a6dff 45%,#2ef2ff 70%,#0c3fa8) !important; }                 /* Común: azul neón */
+html .r-rare .cface.front{ background:linear-gradient(145deg,#ffffff,#9aa7c7 35%,#f1f5ff 55%,#6c7899 80%,#dfe6ff) !important; } /* Plata: cromado */
+html .r-epic .cface.front{ background:linear-gradient(145deg,#fff6a8,#ffb800 30%,#fff38a 50%,#d98a00 75%,#ffe46b) !important; } /* Dorada */
+html .r-legendary .cface.front{ background:conic-gradient(from 0deg,#ff3fd2,#fff36b,#4dff9a,#2ef2ff,#8a5cff,#ff3fd2) !important; } /* Holo: arcoíris */
+html .cframe{ background:linear-gradient(#17104a,#08061f) !important; color:#eae6ff !important; border-radius:3.5cqw !important; }
+html .ctop{ font-family:var(--pixel) !important; font-size:4.2cqw !important; color:#9fe9ff !important; }
+html .cname{ font-family:var(--font) !important; font-weight:700 !important; font-size:9cqw !important; color:var(--neon-y) !important; text-shadow:0 0 6px #fff36b88, 1px 1px 0 #3a0a55; letter-spacing:.02em !important; }
+html .cgroup{ font-family:var(--font) !important; color:#ff9be9 !important; }
+html .cdesc{ font-family:var(--font) !important; font-style:normal !important; color:#d6ccff !important; font-size:4.8cqw !important; }
+html .cstars{ color:var(--neon-y) !important; text-shadow:0 0 5px var(--neon-y); }
+html .r-common .card, html .card.r-common{ }
+html .slot .card{ filter:drop-shadow(0 0 6px #2ef2ff55); }
+html .slot .card.r-rare{ filter:drop-shadow(0 0 7px #ffffff77); }
+html .slot .card.r-epic{ filter:drop-shadow(0 0 9px #ffb800aa); }
+html .slot .card.r-legendary{ filter:drop-shadow(0 0 12px #ff3fd2cc); animation:ps-holo 4s linear infinite; }
+@keyframes ps-holo{0%{filter:drop-shadow(0 0 12px #ff3fd2cc)}33%{filter:drop-shadow(0 0 12px #2ef2ffcc)}66%{filter:drop-shadow(0 0 12px #fff36bcc)}100%{filter:drop-shadow(0 0 12px #ff3fd2cc)}}
+
+/* ---------- Botones de máquina arcade ---------- */
+html .btn{ font-family:var(--font) !important; font-weight:700 !important; letter-spacing:.04em !important; border-radius:6px !important;
+  background:linear-gradient(#ff5fe0,#c21aa5) !important; border:2px solid #ffc2f3 !important; color:#fff !important; text-shadow:1px 1px 0 #5a0a55;
+  box-shadow:0 4px 0 #6a0a5e, 0 0 14px #ff3fd277 !important; }
+html .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #6a0a5e !important; }
+html .btn.ghost{ background:#120d36 !important; border-color:#2ef2ff88 !important; color:#bff8ff !important; box-shadow:0 3px 0 #05041a, 0 0 10px #2ef2ff33 !important; text-shadow:none; }
+html .nav{ background:#120d36 !important; border:2px solid var(--neon-c) !important; color:var(--neon-c) !important; box-shadow:0 0 14px #2ef2ff77 !important; font-family:var(--pixel); border-radius:8px !important; }
+html .nav:hover:not(:disabled){ background:#1d1660 !important; box-shadow:0 0 22px var(--neon-c) !important; }
+
+/* ---------- Bandeja de láminas por pegar ---------- */
+html #tray{ background:linear-gradient(#05041a00,#05041af2 30%) !important; border-top:2px solid #ff3fd255; }
+html .tray-head, html #trayInfo{ font-family:var(--font) !important; color:#cfe9ff !important; }
+html #pageInfo{ font-family:var(--pixel) !important; font-size:10px !important; color:#a99bff !important; letter-spacing:0 !important; }
+
+/* ---------- Ventanas (regalo, opciones, etc.) ---------- */
+html #overlay .modal, html .modal{ background:linear-gradient(#1a1350,#0c0930) !important; border:2px solid var(--neon-c) !important; box-shadow:0 0 30px #2ef2ff55, 0 0 0 4px #0c0930 !important; border-radius:10px !important; color:#eae6ff !important; }
+html .modal h2{ font-family:var(--pixel) !important; font-size:clamp(12px,2vw,16px) !important; color:var(--neon-y) !important; text-shadow:2px 2px 0 var(--neon-m) !important; line-height:1.5; }
+#chap{ font-family:var(--font) !important; }
+#chap b{ font-family:var(--pixel) !important; color:var(--neon-y) !important; text-shadow:2px 2px 0 var(--neon-m); }
+
+/* ---------- Pantalla de carga ---------- */
+html .carga-marco b{ font-family:var(--pixel) !important; color:var(--neon-y) !important; text-shadow:3px 3px 0 var(--neon-m) !important; letter-spacing:0 !important; }
+html .carga-marco span, html .carga-marco small{ font-family:var(--font) !important; color:var(--neon-c) !important; }
+
+/* Imágenes pixel nítidas */
+.cart.hasimg.producto, .cart.hasimg.logo{ image-rendering:auto; }
+
+/* Carcasa del libro: consola oscura con borde de neón */
+html #book{ background:linear-gradient(160deg,#241a5e,#100b33 55%,#1b1050) !important; border:3px solid #8a5cff !important;
+  box-shadow:0 0 0 3px #05041a, 0 0 30px #8a5cff66, 0 0 60px #ff3fd233, inset 0 0 20px #0008 !important; }
+html .brand h1{ white-space:nowrap; font-size:clamp(11px,1.7vw,17px) !important; }
+html #idxBtn, html .idxbtn, html [aria-label="Índice de secciones"]{ font-family:var(--font) !important; background:#120d36 !important; border:2px solid #2ef2ff88 !important; color:#bff8ff !important; border-radius:6px !important; }
+html .phead{ gap:10px; }
+html .phead span{ flex:0 0 auto; }
+
+/* ---------- Sobre ---------- */
+html .pk-bg{ background:url("imagenes/sobre-ps/arte.jpg") center 30%/cover, linear-gradient(160deg,#1d0a5a,#5a0a6e 70%,#0b0830) !important; }
+html .pk-bg::after{ background:linear-gradient(#0b083088,#0000 22%,#0000 45%,#0b0830cc 78%,#0b0830f2) !important; }
+html .pk-head{ background:linear-gradient(#ff3fd2,#8a1aa0) !important; }
+html .pk-head span{ font-family:var(--pixel) !important; letter-spacing:.2em !important; color:#fff !important; font-size:clamp(7px,4cqw,10px) !important; text-shadow:1px 1px 0 #4a0a55 !important; }
+html .pk-title{ background:linear-gradient(#0000,#0b0830e0 30%,#0b0830e0 75%,#0000) !important; }
+html .pk-title b{ font-family:var(--pixel) !important; font-weight:400 !important; font-size:clamp(16px,11cqw,30px) !important; line-height:1.25 !important; letter-spacing:0 !important; padding:0 !important;
+  text-align:center; width:100%; white-space:normal; color:var(--neon-y) !important; -webkit-text-fill-color:var(--neon-y) !important; background:none !important;
+  text-shadow:2px 2px 0 var(--neon-m), 4px 4px 0 #2a0a55 !important; }
+html .pk-title span{ font-family:var(--font) !important; color:#bff8ff !important; border-color:#2ef2ff !important; }
+html .pk-frame{ border-color:#2ef2ffaa !important; }
+html .pk-foot small, html .pk-foot i{ font-family:var(--font) !important; color:var(--neon-y) !important; }
+
+/* ---------- Dorso de las láminas: cartucho de neón ---------- */
+html[data-dorso] .cface.back, html .cface.back{
+  background:
+    repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,#2ef2ff1c 0 1px,transparent 1px 12cqw),
+    radial-gradient(circle at 50% 45%,#ff3fd255,transparent 55%),
+    linear-gradient(160deg,#2a1a7a,#120b3d 55%,#3a0f6e) !important;
+  border:2.5cqw solid #2ef2ff !important; box-shadow:inset 0 0 0 1.5cqw #120b3d, inset 0 0 8cqw #ff3fd266 !important;
+}
+html[data-dorso] .cface.back span, html .cface.back span{
+  font-family:var(--pixel) !important; font-weight:400 !important; font-size:30cqw !important; color:var(--neon-y) !important;
+  text-shadow:1.5cqw 1.5cqw 0 var(--neon-m), 0 0 6cqw #fff36b99 !important; background:none !important; -webkit-text-fill-color:var(--neon-y) !important;
+}
+
+/* ---------- Portada: interior y fondo ---------- */
+html .cvpages{ background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,#1e1757,#0a0726) !important; color:#bff8ff !important; border:2px solid #2ef2ff66; }
+html .cvin span{ color:var(--neon-g) !important; text-shadow:0 0 16px var(--neon-g); }
+html .cvin p{ font-family:var(--pixel) !important; font-size:11px !important; line-height:1.8; color:var(--neon-c) !important; text-shadow:0 0 8px #2ef2ff88; }
+html .cvback{ background:linear-gradient(270deg,#1b1050,#241a5e 14%,#100b33) !important; box-shadow:inset 0 0 0 3px #8a5cff,0 18px 48px #0007 !important; }
+html .cvback::after{ border-color:#2ef2ff44 !important; }
+html #cover{ background:
+  repeating-linear-gradient(90deg,#2ef2ff12 0 1px,transparent 1px 64px),
+  radial-gradient(ellipse at 50% 120%,#ff3fd255 0,transparent 55%),
+  radial-gradient(ellipse at 50% 20%,#3b1d8f 0,#0d0a2b 55%,#05041a 100%) !important; }
+
+/* ---------- Línea del medio: sin cortar las láminas ---------- */
+/* La línea dibujada encima del libro (z-index 3) cruzaba las láminas mal puestas.
+   Se oculta y el borde de cada página hace de división, siempre por debajo de las láminas. */
+html #book .spine{display:none !important}
+html .page.left{border-right:2px solid #8a5cff !important}
+html .page.right{border-left:2px solid #8a5cff !important}
+html .slot .card{z-index:4}
+
+/* ---------- Número de página y barra para saltar ---------- */
+html #pageInfo{display:table !important;margin:6px auto 2px !important;padding:5px 14px !important;opacity:1 !important;
+  font-family:var(--font) !important;font-size:13px !important;font-weight:600;letter-spacing:.04em !important;text-transform:none !important;
+  color:#cfe9ff !important;background:#120d36cc;border:1px solid #2ef2ff55;border-radius:999px;box-shadow:0 0 10px #2ef2ff22;cursor:pointer}
+html #pageInfo:hover{border-color:var(--neon-c);box-shadow:0 0 14px #2ef2ff66}
+html #scrub{opacity:.9}
+html #scrub input::-webkit-slider-runnable-track{height:6px;border-radius:0;background:linear-gradient(90deg,var(--neon-m) var(--p),#2a2160 var(--p));box-shadow:0 0 8px #ff3fd244}
+html #scrub input::-moz-range-track{height:6px;border-radius:0;background:#2a2160}
+html #scrub input::-moz-range-progress{height:6px;border-radius:0;background:var(--neon-m)}
+html #scrub input::-webkit-slider-thumb{width:16px;height:16px;margin-top:-5px;border-radius:2px;background:var(--neon-y);border:2px solid #3a0a55;box-shadow:0 0 10px var(--neon-y)}
+html #scrub input::-moz-range-thumb{width:13px;height:13px;border-radius:2px;background:var(--neon-y);border:2px solid #3a0a55}
+
+/* ---------- Dorsos PRESS START (Canva) ---------- */
+/* Neón (por defecto), Cartucho retro e Invasores. Reemplaza los dorsos del álbum de Chile. */
+html[data-dorso] .cface.back, html .cface.back{
+  background:#0a0726 url("imagenes/dorsos-ps/neon.jpg") center/100% 100% no-repeat !important;
+  border:0 !important; box-shadow:inset 0 0 0 1px #2ef2ff55 !important;
+}
+html[data-dorso="herbario"] .cface.back{ background-image:url("imagenes/dorsos-ps/cartucho.jpg") !important; }
+html[data-dorso="estampillas"] .cface.back{ background-image:url("imagenes/dorsos-ps/invasores.jpg") !important; }
+html .card.land .cface.back{ background-size:cover !important; }
+html[data-dorso] .cface.back span, html .cface.back span{ display:none !important; }
+html[data-dorso="estampillas"] .cface.back{ -webkit-mask:none !important; mask:none !important; }
+
+/* ===== Chapitas en estilo arcade ===== */
+html .chap-slot{background:linear-gradient(160deg,#151a4a,#0b0d2c)!important;border:2px solid #3a3f8f!important;border-radius:6px!important;box-shadow:inset 0 0 18px #0008!important;color:#cfe3ff!important}
+html .chap-slot b{font-family:var(--pixel)!important;font-size:9px!important;line-height:1.5!important;color:var(--neon-c)!important;text-shadow:0 0 6px #2ef2ff88!important;letter-spacing:0!important}
+html .chap-status{font-family:var(--font)!important;color:#9fb0e8!important}
+html .chap-slot.chap-ready{border-color:var(--neon-y)!important;box-shadow:0 0 14px #fff36b55,inset 0 0 18px #0008!important;animation:ps-chap-blink 1.2s steps(2) infinite}
+@keyframes ps-chap-blink{50%{border-color:var(--neon-m)}}
+html .chap-slot.chap-done{border-color:var(--neon-g)!important;box-shadow:0 0 14px #4dff9a55,inset 0 0 18px #0008!important}
+html .chap-slot.chap-done .chap-status{color:var(--neon-g)!important}
+html .chap-disc{border:3px solid #3a3f8f!important;box-shadow:0 0 0 2px #0b0d2c,0 0 10px #8a5cff66!important;background:#0b0d2c!important}
+html .chap-disc.chap-gold{border-color:var(--neon-y)!important;box-shadow:0 0 0 2px #0b0d2c,0 0 16px #fff36baa!important}
+html .chap-mini,html .chap-tray .chap-coin{background:linear-gradient(#ff5fdc,#c21fa0)!important;color:#fff!important;border:2px solid #ffd0f4!important;border-radius:4px!important;font-family:var(--pixel)!important;font-size:8px!important;box-shadow:0 3px 0 #6d0e58,0 0 10px #ff3fd277!important}
+html .chap-tray{background:#0b0d2cdd!important;border:2px dashed var(--neon-m)!important;border-radius:6px!important;color:#fff!important}
+html .chap-tray b{font-family:var(--pixel)!important;font-size:9px!important;color:var(--neon-y)!important}
+html .chap-colophon-art h2{font-family:var(--pixel)!important;color:var(--neon-m)!important;text-shadow:0 0 10px #ff3fd2!important}
+html .chap-colophon-art span{color:var(--neon-g)!important;text-shadow:0 0 10px #4dff9a!important}
+html .chap-colophon-art p{color:#cfe3ff!important}
+html #chapitasJump{border-color:var(--neon-y)!important;color:var(--neon-y)!important;box-shadow:0 0 10px #fff36b55!important}
+
+/* ===== Texto que cierra las páginas de 4 láminas ===== */
+html .page-closing-note{background:linear-gradient(160deg,#1a1150ee,#0b0d2cee)!important;border:2px solid var(--neon-v)!important;border-radius:8px!important;box-shadow:0 0 18px #8a5cff55,inset 0 0 24px #0009!important;color:#cfe3ff!important;padding:18px 20px!important;justify-content:center!important}
+html .page-closing-note::before,html .page-closing-note::after{display:none!important}
+html .page-closing-note strong{font-family:var(--pixel)!important;font-size:12px!important;line-height:1.6!important;color:var(--neon-y)!important;text-shadow:0 0 8px #fff36b88!important;letter-spacing:0!important;text-transform:none!important}
+html .page-closing-note strong::before{content:'▶ ';color:var(--neon-g)}
+html .page-closing-note p{font-family:var(--font)!important;font-size:15px!important;line-height:1.5!important;color:#cfe3ff!important;font-style:normal!important}
+
+/* Personalizar: vista previa con el libro neón real (no el papel del álbum de Chile) */
+.pers .pv{background:radial-gradient(ellipse at 50% 0,#2a1a5e,#0b0820 70%)!important}
+.pers .pv-book{background:#120c2c!important;border:2px solid #2ef2ff;box-shadow:0 0 18px #2ef2ff55}
+.pers .pv-page{background:#1b1340!important;background-image:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 22px)!important}
+
+/* Celular: con el botón de la Sala Arcade la fila de botones no cabía; se achican un poco */
+@media (max-width:420px){header .actions .igroup .ibtn{width:32px!important;min-width:32px!important;padding-left:0!important;padding-right:0!important}header .actions{gap:3px!important}}
+@media (max-width:350px){header .actions .igroup .ibtn{width:29px!important;min-width:29px!important}}
+
+/* ===== Chapitas: misma medida que una página del álbum y bandeja «Por pegar» integrada ===== */
+html .page-inner.chap-page{aspect-ratio:395/414;height:auto !important;overflow:hidden;container-type:inline-size;display:flex;flex-direction:column}
+html .chap-page .chap-grid{flex:1 1 auto;min-height:0;grid-template-rows:1fr 1fr !important;gap:2cqw !important}
+html .chap-page .chap-slot{min-height:0 !important;overflow:hidden;padding:2.4cqw 2cqw !important;gap:1.2cqw !important;justify-content:center}
+html .chap-page .chap-slot .chap-disc{width:15cqw !important;height:15cqw !important;flex:none}
+html .chap-page .chap-slot .chap-disc img{width:100% !important;height:100% !important}
+html .chap-page .chap-slot b{font-size:2.5cqw !important;line-height:1.25 !important;margin:0 !important}
+html .chap-page .chap-slot .chap-status{font-size:1.9cqw !important;margin:0 !important}
+html .chap-page .chap-slot .chap-mini{font-size:2.3cqw !important;padding:.8cqw 2.6cqw !important;min-height:0 !important}
+html .chap-page .chap-leaf-tray{flex:none;padding:1.6cqw 2.4cqw !important;gap:2cqw !important;margin-top:2cqw !important;min-height:0 !important;
+  background:linear-gradient(90deg,#1b0f45,#120a33) !important;border:2px dashed #ff3fd277 !important;border-radius:2cqw !important}
+html .chap-page .chap-leaf-tray > b{font-size:2.2cqw !important;color:#fff36b !important}
+html .chap-page .chap-tray-scroller{scrollbar-width:thin;scrollbar-color:#ff3fd2 #0c0826;gap:1.6cqw !important;padding-bottom:1cqw !important}
+html .chap-page .chap-tray-scroller::-webkit-scrollbar{height:5px}
+html .chap-page .chap-tray-scroller::-webkit-scrollbar-track{background:#0c0826;border-radius:4px}
+html .chap-page .chap-tray-scroller::-webkit-scrollbar-thumb{background:#ff3fd2;border-radius:4px}
+html .chap-page .chap-coin{height:auto !important;min-height:0 !important;padding:1cqw 2.2cqw 1cqw 1cqw !important;gap:1.4cqw !important;border-radius:6cqw !important;
+  background:linear-gradient(#2a1660,#170c3d) !important;border:1.5px solid #ff3fd2 !important;box-shadow:0 0 8px #ff3fd255 !important;color:#ffd6f6 !important}
+html .chap-page .chap-coin .chap-disc{width:8cqw !important;height:8cqw !important}
+html .chap-page .chap-coin > span:last-child{font-size:2cqw !important;line-height:1.15 !important;color:#ffe9fb !important;white-space:nowrap}
+html .chap-page .chap-slot .chap-disc{width:12.5cqw !important;height:12.5cqw !important}
+html .chap-page .chap-slot{padding:1.6cqw 1.6cqw !important;gap:.9cqw !important}
+html .chap-page .chap-slot b{font-size:2.35cqw !important;line-height:1.15 !important}
+/* páginas angostas (celular): menos texto para que el botón «Pegar» no quede cortado */
+@container (max-width:330px){
+  html .chap-page .chap-slot .chap-status{display:none !important}
+  html .chap-page .chap-slot .chap-disc{width:11cqw !important;height:11cqw !important}
+  html .chap-page .chap-slot .chap-mini{padding:.5cqw 2.4cqw !important;line-height:1.1 !important}
+}

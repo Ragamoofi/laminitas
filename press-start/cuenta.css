@@ -1,0 +1,30 @@
+#cuentaDialog {
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  border: 1px solid #7c6947;
+  border-radius: 16px;
+  background: #171a2c;
+  color: #f4e9d5;
+  padding: 22px;
+}
+#cuentaDialog::backdrop { background: #060810c9; }
+#cuentaDialog h2 { margin: 0 0 12px; font-family: Cinzel, serif; }
+#cuentaDialog label { display: grid; gap: 5px; margin-bottom: 12px; }
+#cuentaDialog fieldset { border: 0; padding: 0; margin: 0; }
+#cuentaDialog :disabled { opacity: .65; cursor: default; }
+#cuentaDialog input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  color: inherit;
+  font: inherit;
+  background: #101322;
+  border: 1px solid #7c6947;
+  border-radius: 6px;
+}
+#cuentaDialog .row { flex-wrap: wrap; gap: 8px; }
+#cuentaDialog [hidden] { display: none; }
+#cuentaEstado:empty { display: none; }
+#cuentaBtn[data-sync="pending"] { opacity: .72; }
+#cuentaBtn[data-sync="error"] { outline: 1px solid #f5a782; }
