@@ -105,9 +105,25 @@ footer{position:relative;z-index:1;margin-top:auto;padding:18px;color:#9d8fcf;fo
 .entrar .sombra,.entrar .info{opacity:0;transition:opacity .3s}
 body.saliendo header,body.saliendo footer,body.saliendo .album:not(.entrar){transition:opacity .4s,filter .4s;opacity:0;filter:blur(6px)}
 body.saliendo{overflow:hidden}
+
+/* Música del lobby: botón arriba a la derecha y control de volumen */
+.musica{position:fixed;top:12px;right:12px;z-index:5;display:flex;align-items:center;gap:8px;flex-direction:row-reverse}
+.musica button{width:46px;height:46px;border-radius:50%;border:2px solid #ffffff40;background:#1b0f33cc;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px #0007;backdrop-filter:blur(6px)}
+.musica button:hover{border-color:#ffd166}
+.musica .vol{display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1b0f33e6;border:2px solid #ffffff30;box-shadow:0 4px 14px #0007;font-weight:700;font-size:14px}
+.musica.abierta .vol{display:flex}
+.musica input{width:clamp(110px,30vw,170px);accent-color:#ffd166;cursor:pointer}
+.musica .pct{min-width:3.2em;text-align:right;color:#ffd166}
+.musica .nombre{color:#d9ccff;font-weight:500}
+@media (max-width:520px){.musica .nombre{display:none}}
 </style>
 </head>
 <body>
+<div class="musica" id="musica">
+  <button type="button" id="musBtn" aria-label="Música: subir o bajar el volumen" title="Música">🔈</button>
+  <div class="vol"><span class="nombre">♪ Coraje</span><input type="range" id="musVol" min="0" max="100" step="1" aria-label="Volumen de la música"><span class="pct" id="musPct"></span></div>
+</div>
+<audio id="musAudio" src="coraje.mp3" loop preload="auto"></audio>
 <div class="lluvia" aria-hidden="true"></div>
 <header>
   <div class="logo" aria-label="Laminitas">
@@ -218,6 +234,29 @@ addEventListener('pageshow', () => { abriendo = false; document.body.classList.r
 
 /* En la vista local del computador, Chile abre la copia local (con los cambios aún sin publicar). */
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){const c=document.querySelector('a.album.chile');if(c)c.href='/chile/?local'}
+
+/* Música del lobby: parte al 3% y suena desde el primer toque (los navegadores no dejan que suene sola).
+   El botón abre el control para subir o bajar; el volumen elegido se recuerda. */
+(() => {
+  const au = document.getElementById('musAudio'), caja = document.getElementById('musica'),
+        btn = document.getElementById('musBtn'), rango = document.getElementById('musVol'), pct = document.getElementById('musPct');
+  let vol = 3; try { const v = localStorage.getItem('laminitas-volumen'); if (v !== null && !isNaN(v)) vol = Math.max(0, Math.min(100, +v)); } catch {}
+  const pintar = () => { rango.value = vol; pct.textContent = vol + '%'; btn.textContent = vol === 0 ? '🔇' : vol < 34 ? '🔈' : vol < 67 ? '🔉' : '🔊'; au.volume = vol / 100; };
+  const sonar = () => { if (vol > 0 && au.paused) au.play().catch(() => {}); };
+  pintar();
+  rango.addEventListener('input', () => { vol = +rango.value; try { localStorage.setItem('laminitas-volumen', vol); } catch {} pintar(); if (vol === 0) au.pause(); else sonar(); });
+  btn.addEventListener('click', e => { e.stopPropagation(); caja.classList.toggle('abierta'); sonar(); });
+  document.addEventListener('click', e => { if (!caja.contains(e.target)) caja.classList.remove('abierta'); });
+  sonar();
+  for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, sonar, { once: true, passive: true });
+  // al entrar a un álbum, la música se apaga suave para dar paso a la del álbum
+  for (const a of document.querySelectorAll('a.album')) a.addEventListener('click', () => {
+    const v0 = au.volume, t0 = performance.now();
+    const paso = t => { const k = Math.min(1, (t - t0) / 1400); au.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { pintar(); sonar(); } });
+})();
 </script>
 </body>
 </html>
