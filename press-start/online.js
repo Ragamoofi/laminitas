@@ -160,7 +160,11 @@ function pintarBoton(){
 }
 
 /* ---------- alias ---------- */
+let chileProbado=0;
 function aliasModalOnline(next){
+  /* antes de pedir un alias nuevo, se vuelve a buscar el de Chile (la cuenta es la misma): la búsqueda del arranque pudo fallar */
+  if(!S.aliasOK&&NET&&NET.chileAlias&&chileProbado<3){chileProbado++;
+    return NET.chileAlias().then(a=>{if(a&&!S.aliasOK){S.alias=a;S.aliasOK=1;save();publicar(true);toast('👤 Usas tu alias de Chile: '+a);return next()}aliasModalOnline(next)})}
   modal(`<h2>👤 Tu alias</h2><p style="font-size:13px;text-align:center">Es tu nombre en el álbum: los demás te ven y te piden cambios con él. Tiene que ser único.</p>
   <input id="alIn" class="lsearch" maxlength="16" placeholder="Ej: Pancho" value="${esc(S.alias||'')}"><p id="alMsg" style="text-align:center;font-size:12px;min-height:16px"></p>
   <div class="row"><button class="btn" id="alOk">Guardar</button><button class="btn ghost" data-close>Cancelar</button></div>`);
@@ -372,7 +376,7 @@ async function arrancar(){
   /* quien ya tiene alias en Chile entra a PRESS START con ese mismo alias, sin elegir otro */
   if(!S.aliasOK&&NET.chileAlias){const a=await NET.chileAlias();if(a&&!S.aliasOK){S.alias=a;S.aliasOK=1;save()}}
   if(NET.moderation)ACC=NET.moderation(refreshAccess);
-  NET.onConn(c=>{connected=c;if(c){procesar();SUB?.procesar();publicar(true)}if(ov.querySelector('.trade.live'))renderTrade()});
+  NET.onConn(c=>{connected=c;if(c){if(!S.aliasOK&&NET.chileAlias)NET.chileAlias().then(a=>{if(a&&!S.aliasOK){S.alias=a;S.aliasOK=1;save();publicar(true)}});procesar();SUB?.procesar();publicar(true)}if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onPlayers(p=>{players=p||{};if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onTrades(t=>{trades=t;procesar()});
   /* reemplaza la versión por códigos */
