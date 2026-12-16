@@ -162,8 +162,13 @@ function deflate(){const o={},s={},pg={},gr={};
   const L=S.lost||{};return {...S,v:2,owned:{...(L.o||{}),...o},stuck:{...(L.s||{}),...s},pages:pg,groups:gr}}
 const account=window.albumAccount;
 let S=(()=>{try{return inflate(JSON.parse(account.active?window.albumCloudSave:localStorage.getItem(KEY)))}catch(e){return null}})()||fresh();
+/* Resumen de avance para la portada Laminitas: se escribe siempre en este equipo, también si la partida está en la nube.
+   Las partidas de prueba (?slot=) no lo tocan. */
+function progresoLaminitas(){try{if(new URLSearchParams(location.search).get('slot'))return;const r=JSON.parse(localStorage.getItem('laminitas-progreso')||'{}');
+  r['ps']={p:stuckCount(),t:TOTAL,u:Date.now()};localStorage.setItem('laminitas-progreso',JSON.stringify(r))}catch(e){}}
 const save=()=>{
   const data=JSON.stringify(deflate());
+  progresoLaminitas();
   if(account.active)return account.save(data);
   try{localStorage.setItem(KEY,data)}catch(e){}
 };
@@ -177,6 +182,7 @@ const exportCode=()=>{
 function importCode(txt){try{txt=txt.trim();const prefix=txt.slice(0,7);if(!['CHILE1:','CHILE2:'].includes(prefix))return null;
   const binary=atob(txt.slice(7));const d=JSON.parse(prefix==='CHILE1:'?binary:new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));if(d.v!==2||!d.owned||!d.stuck)throw 0;return inflate(d)}catch(e){return null}}
 const stuckCount=()=>Object.keys(S.stuck).length;
+setTimeout(progresoLaminitas,1500);
 const pending=()=>CARDS.filter(c=>S.owned[c.id]>0&&!S.stuck[c.id]);
 const dupCount=()=>CARDS.reduce((a,c)=>a+Math.max(0,(S.owned[c.id]||0)-1),0);
 const semilla=str=>{let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};

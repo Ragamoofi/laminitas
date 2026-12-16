@@ -157,10 +157,16 @@ body.saliendo{overflow:hidden}
 
 <script>
 // Progreso guardado en este navegador
+/* Avance: cada álbum deja aquí su resumen al abrirse (también con cuenta en la nube);
+   si no hay resumen, se mira la partida guardada en este equipo. */
+try { sessionStorage.setItem('laminitas-visto', '1'); } catch {}
+let progreso = {}; try { progreso = JSON.parse(localStorage.getItem('laminitas-progreso') || '{}'); } catch {}
 for (const a of document.querySelectorAll('.album[data-clave]')) {
   let pegadas = 0;
   try { pegadas = Object.keys(JSON.parse(localStorage.getItem(a.dataset.clave) || '{}').stuck || {}).length; } catch {}
-  const total = Number(a.dataset.total) || 0;
+  const r = progreso[a.classList.contains('ps') ? 'ps' : 'chile'];
+  if (r && r.p >= 0) pegadas = r.p;
+  const total = (r && r.t) || Number(a.dataset.total) || 0;
   a.querySelector('.cuenta').textContent = pegadas
     ? (total ? `${pegadas} / ${total} láminas` : `${pegadas} láminas pegadas`)
     : 'Aún no empiezas';
