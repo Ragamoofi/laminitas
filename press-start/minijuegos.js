@@ -1,4 +1,4 @@
-/* Sala Arcade: minijuegos propios (Snake, Buscaminas, Ladrillos, Memorice, Invasores y Bloques que caen).
+/* Sala Arcade: minijuegos propios (Snake, Buscaminas, Ladrillos, Memorice, Invasores y Bloquetris).
    Cada juego da 1 sobre al día cuando se cumple su meta. Todo el código está escrito para el álbum. */
 (()=>{
 const btn=document.getElementById('arcadeBtn');if(!btn)return;
@@ -21,7 +21,7 @@ const JUEGOS=[
  {id:'ladrillos',nombre:'Ladrillos',icono:'🧱',meta:'Termina el nivel: rompe toda la pared',desc:'Rebota la pelota y rompe toda la pared. Los ladrillos plateados aguantan 2 golpes y la pelota se acelera. Tienes 3 vidas.',jugar:ladrillos},
  {id:'memo',nombre:'Memorice',icono:'🃏',meta:'Encuentra los 12 pares en 28 intentos o menos',desc:'Da vuelta dos láminas por turno y encuentra las parejas.',jugar:memo},
  {id:'invasores',nombre:'Invasores',icono:'👾',meta:'Limpia 3 oleadas con 3 vidas',desc:'Las naves bajan en formación y disparan. Tu nave dispara sola: muévete, esquiva y escóndete tras los escudos. Cada oleada llega más rápida y más abajo.',jugar:invasores},
- {id:'bloques',nombre:'Bloques que caen',icono:'🟪',meta:'Completa 30 filas',desc:'Gira y acomoda las piezas para completar filas. Cada 5 filas sube el nivel y caen más rápido.',jugar:bloques},
+ {id:'bloques',nombre:'Bloquetris',icono:'🟪',meta:'Completa 30 filas',desc:'Gira y acomoda las piezas para completar filas. Cada 5 filas sube el nivel y caen más rápido.',jugar:bloques},
 ];
 
 function sala(){const a=estado();
@@ -274,7 +274,7 @@ function invasores(){const j=JUEGOS.find(g=>g.id==='invasores'),W=320,H=420,COLS
  nuevo();aviso=0;dibujar();msg(TACTIL?'Desliza el dedo en la barra de abajo para mover la nave sin tapar la pantalla. Dispara sola: tú esquiva y apunta.':'Mueve la nave con el mouse o las flechas. Dispara sola: tú esquiva y apunta.');
 }
 
-/* ================= BLOQUES QUE CAEN =================
+/* ================= BLOQUETRIS =================
    Piezas de 4 bloques que caen en un pozo de 10×20. Completa filas para borrarlas.
    Cada 5 filas sube el nivel y las piezas caen más rápido. Meta: 30 filas. */
 function bloques(){const j=JUEGOS.find(g=>g.id==='bloques'),C=18,AN=10,AL=20,META=30,W=AN*C+96,H=AL*C;
@@ -299,7 +299,7 @@ function bloques(){const j=JUEGOS.find(g=>g.id==='bloques'),C=18,AN=10,AL=20,MET
   if(llenas.length){borrando=llenas;pieza=null;bip(500+llenas.length*150,.15,'triangle',.07);dibujar();clearInterval(tm);
    setTimeout(()=>{if(!raiz.isConnected)return;pozo=pozo.filter((_,y)=>!llenas.includes(y));while(pozo.length<AL)pozo.unshift(Array(AN).fill(0));borrando=null;
     const antes=filas;filas+=llenas.length;const nv=1+Math.floor(filas/5);raiz.querySelector('#bf').textContent=filas;if(nv!==nivel){nivel=nv;raiz.querySelector('#bn').textContent=nivel;bip(1000,.2,'square',.05)}
-    if(antes<META&&filas>=META&&premio('bloques','Bloques que caen'))msg('🎁 ¡Meta cumplida! Ganaste 1 sobre. Sigue para el récord.');
+    if(antes<META&&filas>=META&&premio('bloques','Bloquetris'))msg('🎁 ¡Meta cumplida! Ganaste 1 sobre. Sigue para el récord.');
     if(entra()){reloj();dibujar()}},260)}
   else{bip(160,.04);entra();dibujar()}}
  function caer(){if(!raiz.isConnected||!corriendo){clearInterval(tm);return}if(!pieza)return;if(cabe(pieza.m,pieza.x,pieza.y+1))pieza.y++;else fijar();dibujar()}
