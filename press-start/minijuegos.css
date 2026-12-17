@@ -19,9 +19,25 @@
 .arc-hud{display:flex;justify-content:space-around;font-family:'Press Start 2P',monospace;font-size:9px;color:#cfe3ff;margin:0 0 8px}.arc-hud b{color:#fff36b}
 .arc-cv{display:block;margin:0 auto;max-width:100%;border:3px solid #2ef2ff;border-radius:6px;box-shadow:0 0 18px #2ef2ff55;image-rendering:pixelated;touch-action:none;background:#07081f}
 .arc-msg{text-align:center;min-height:22px;margin-top:10px;font-size:14px;color:#cfe3ff}.arc-msg b{color:#fff36b}
-.arc-pad{display:none;flex-direction:column;align-items:center;gap:4px;margin:10px 0}.arc-pad div{display:flex;gap:4px}
-.arc-pad button{width:52px;height:44px;border-radius:8px;border:2px solid #ff3fd2;background:#1a1150;color:#fff;font-size:18px}
+.arc-pad{display:none;flex-direction:column;align-items:center;gap:6px;margin:10px 0 4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.arc-pad>div{display:flex;gap:8px}
+.arc-pad button{width:60px;height:54px;border-radius:12px;border:2px solid #ff3fd2;background:linear-gradient(#2a1a70,#1a1150);color:#fff;font-size:22px;touch-action:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #ff3fd277}
+.arc-pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #ff3fd277;background:#ff3fd2;color:#07081f}
 @media (hover:none){.arc-pad{display:flex}}
+/* Bloques: dos grupos, mover a la izquierda y girar/caer a la derecha (como un control) */
+.arc-pad2{flex-direction:row;justify-content:space-between;align-items:center;width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+.arc-pad2 button.grande{width:72px;height:72px;border-radius:50%;font-size:30px;border-color:#2ef2ff;box-shadow:0 3px 0 #2ef2ff77}
+.arc-pad2 button.chico{width:54px;height:54px;border-radius:50%;align-self:flex-end}
+/* joystick (Snake) */
+.arc-pad .arc-joy{display:block;position:relative;width:136px;height:136px;border-radius:50%;border:2px solid #ff3fd2;background:radial-gradient(circle,#2a1a70 0,#120c3a 70%);box-shadow:0 0 16px #ff3fd255,inset 0 0 22px #000a;touch-action:none;-webkit-tap-highlight-color:transparent}
+.arc-joy span{position:absolute;color:#ff3fd2;font-size:13px;opacity:.85;pointer-events:none;line-height:1}
+.arc-joy .u{top:7px;left:50%;transform:translateX(-50%)}.arc-joy .d{bottom:7px;left:50%;transform:translateX(-50%)}
+.arc-joy .l{left:8px;top:50%;transform:translateY(-50%)}.arc-joy .r{right:8px;top:50%;transform:translateY(-50%)}
+.arc-joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#2ef2ff 38%,#0a6a8a 100%);box-shadow:0 0 14px #2ef2ff,0 4px 8px #000a;pointer-events:none;transition:transform .12s}
+.arc-joy.on{border-color:#2ef2ff;box-shadow:0 0 22px #2ef2ff77,inset 0 0 22px #000a}.arc-joy.on i{transition:none}
+/* barra táctil (Ladrillos e Invasores) */
+.arc-pad .arc-barra{display:flex;align-items:center;justify-content:center;width:100%;max-width:440px;height:60px;border-radius:30px;border:2px solid #ff3fd2;background:repeating-linear-gradient(90deg,#1a1150 0 12px,#221866 12px 24px);color:#ff8fe6;font:8px/1.4 'Press Start 2P',monospace;text-align:center;padding:0 14px;touch-action:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 12px #ff3fd244}
+.arc-barra.on{border-color:#2ef2ff;color:#2ef2ff;box-shadow:0 0 20px #2ef2ff66}
+@media (hover:none){.arc-pant .arc-sub{font-size:12px;margin-bottom:8px}}
 .arc-minas{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;width:min(408px,100%);margin:0 auto;user-select:none}
 .arc-minas button{aspect-ratio:1;border:2px solid #3a3f8f;border-radius:4px;background:linear-gradient(#2a2f7a,#1a1d55);color:#fff;font:700 12px 'Press Start 2P',monospace;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .arc-minas button:hover:not(.ab){border-color:#2ef2ff}
@@ -38,3 +54,7 @@
 .arc-bono{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:10px;border:2px dashed #fff36b;background:#fff36b14;color:#fff3c0}
 .arc-bono span{font-size:26px}.arc-bono b{display:block;font-family:'Press Start 2P',monospace;font-size:10px;color:#fff36b;margin-bottom:4px}.arc-bono small{font-size:13px}
 .arc-bono.listo{border-style:solid;border-color:#4dff9a;background:#4dff9a14}.arc-bono.listo b{color:#4dff9a}
+.arc-pad2>div{gap:6px}.arc-pad2 button{width:clamp(44px,13.5vw,60px);height:clamp(46px,13.5vw,54px)}
+.arc-pad2 button.grande{width:clamp(56px,17vw,72px);height:clamp(56px,17vw,72px)}.arc-pad2 button.chico{width:clamp(42px,12.5vw,54px);height:clamp(42px,12.5vw,54px)}
+@media (hover:none) and (max-height:720px){.arc-pant .arc-sub{display:none}.arc-pad{margin:6px 0 2px}.arc-pant .arc-msg{margin-top:4px;font-size:12px}}
+@media (hover:none) and (max-height:720px){.arc-pad .arc-joy{width:116px;height:116px}.arc-joy i{width:48px;height:48px;margin:-24px 0 0 -24px}.arc-pad .arc-barra{height:52px}}

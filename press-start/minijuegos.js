@@ -44,7 +44,7 @@ function encajar(raiz){const area=raiz&&raiz.querySelector('.arc-cv,.arc-minas,.
  const prop=area.tagName==='CANVAS'?area.width/area.height:area.classList.contains('arc-minas')?1:1.1;
  const f=()=>{if(!area.isConnected)return removeEventListener('resize',f);
   area.style.width='';const ra=raiz.getBoundingClientRect(),aa=area.getBoundingClientRect();
-  const resto=ra.height-aa.height,cs=getComputedStyle(raiz),ancho=raiz.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  /* medidas sin la animación de entrada del cuadro (que lo escala) */const resto=Math.max(raiz.offsetHeight,raiz.scrollHeight)-area.offsetHeight,cs=getComputedStyle(raiz),ancho=raiz.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   const alto=innerHeight*.9-resto-24;const w=Math.max(220,Math.min(ancho,alto*prop));area.style.width=Math.floor(w)+'px'};
  f();addEventListener('resize',f)}
 const msg=t=>{const m=document.getElementById('arcMsg');if(m)m.innerHTML=t};
@@ -52,20 +52,46 @@ const msg=t=>{const m=document.getElementById('arcMsg');if(m)m.innerHTML=t};
 function teclas(raiz,fn){const h=e=>{if(!raiz.isConnected)return removeEventListener('keydown',h,true);if(fn(e)){e.preventDefault();e.stopPropagation()}};addEventListener('keydown',h,true)}
 const NEON={c:'#2ef2ff',m:'#ff3fd2',y:'#fff36b',g:'#4dff9a',v:'#8a5cff',bg:'#07081f'};
 
+/* ===== controles táctiles para el celular ===== */
+const TACTIL=matchMedia('(hover:none)').matches;
+const vibra=(ms=8)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+/* joystick de 4 direcciones: reacciona apenas apoyas o arrastras el dedo, sin esperar a soltarlo */
+function joystick(el,fn){const k=el.querySelector('i');let id=null,ult='';
+ const mover=e=>{const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),max=(r.width-k.offsetWidth)/2,s=d>max?max/d:1;
+  k.style.transform=`translate(${dx*s}px,${dy*s}px)`;if(d<12)return;
+  const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'1,0':'-1,0'):(dy>0?'0,1':'0,-1');if(dir!==ult){ult=dir;vibra();fn(...dir.split(',').map(Number))}};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}ult='';el.classList.add('on');mover(e)});
+ el.addEventListener('pointermove',e=>{if(e.pointerId===id)mover(e)});
+ const fin=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('on');k.style.transform=''};
+ el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin)}
+/* deslizar sobre el juego: cada trazo de ~18 px cuenta como un giro, sin levantar el dedo */
+function deslizar(el,fn,umbral=18){let p=null;
+ el.addEventListener('touchstart',e=>{const t=e.touches[0];p={x:t.clientX,y:t.clientY}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!p)return;e.preventDefault();const t=e.touches[0],dx=t.clientX-p.x,dy=t.clientY-p.y;if(Math.max(Math.abs(dx),Math.abs(dy))<umbral)return;
+  Math.abs(dx)>Math.abs(dy)?fn(Math.sign(dx),0):fn(0,Math.sign(dy));p={x:t.clientX,y:t.clientY}},{passive:false});
+ el.addEventListener('touchend',()=>p=null)}
+/* barra táctil: arrastra el dedo en cualquier parte de la barra y la nave o la paleta se mueve igual, sin tapar el juego.
+   Un toque corto (sin arrastrar) sirve para lanzar o empezar. */
+function barra(el,ancho,fn,toque){let id=null,x0=0,tot=0;
+ el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}x0=e.clientX;tot=0;el.classList.add('on')});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const r=el.getBoundingClientRect(),d=e.clientX-x0;tot+=Math.abs(d);x0=e.clientX;if(d)fn(d*ancho/r.width*1.5)});
+ const fin=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('on');if(tot<8&&toque&&e.type==='pointerup'){vibra();toque()}};
+ el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin)}
+
 /* ================= SNAKE ================= */
 function snake(){const j=JUEGOS[0],N=18,C=18;
  const raiz=pantalla(j,`<div class="arc-hud"><span>Cartuchos: <b id="sn">0</b>/40</span><span>Récord: <b>${estado().best.snake??0}</b></span></div>
   <canvas id="cv" width="${N*C}" height="${N*C}" class="arc-cv"></canvas>
-  <div class="arc-pad"><button data-d="0,-1">▲</button><div><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div></div>
+  <div class="arc-pad"><div class="arc-joy" id="joy"><span class="u">▲</span><span class="d">▼</span><span class="l">◀</span><span class="r">▶</span><i></i></div></div>
   <div class="row"><button class="btn small" id="go">▶ Jugar</button></div>`);
  const cv=raiz.querySelector('#cv'),x=cv.getContext('2d');
- let cuerpo,dir,sig,comida,puntos,vivo=false,tm=null;
+ let cuerpo,dir,cola=[],comida,puntos,vivo=false,tm=null;
  const libre=()=>{let p;do p={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};while(cuerpo.some(s=>s.x===p.x&&s.y===p.y));return p};
  function dibujar(){x.fillStyle=NEON.bg;x.fillRect(0,0,cv.width,cv.height);x.strokeStyle='#ffffff0d';for(let i=0;i<=N;i++){x.beginPath();x.moveTo(i*C,0);x.lineTo(i*C,N*C);x.moveTo(0,i*C);x.lineTo(N*C,i*C);x.stroke()}
   if(comida){x.fillStyle=NEON.m;x.shadowColor=NEON.m;x.shadowBlur=10;x.fillRect(comida.x*C+3,comida.y*C+2,C-6,C-4);x.fillStyle='#fff';x.fillRect(comida.x*C+6,comida.y*C+5,C-12,4);x.shadowBlur=0}
   (cuerpo||[]).forEach((s,i)=>{x.fillStyle=i?NEON.g:NEON.y;x.shadowColor=NEON.g;x.shadowBlur=i?4:10;x.fillRect(s.x*C+1,s.y*C+1,C-2,C-2)});x.shadowBlur=0}
  function paso(){if(!raiz.isConnected){clearInterval(tm);return}
-  dir=sig;const h={x:cuerpo[0].x+dir.x,y:cuerpo[0].y+dir.y};
+  if(cola.length)dir=cola.shift();const h={x:cuerpo[0].x+dir.x,y:cuerpo[0].y+dir.y};
   if(h.x<0||h.y<0||h.x>=N||h.y>=N||cuerpo.some(s=>s.x===h.x&&s.y===h.y)){vivo=false;clearInterval(tm);bip(120,.4,'sawtooth',.07);
    const r=record('snake',puntos);msg(`💥 ¡Chocaste! Comiste <b>${puntos}</b> cartuchos.${r&&puntos?' ¡Nuevo récord!':''}`);raiz.querySelector('#go').textContent='↻ Otra vez';return}
   cuerpo.unshift(h);
@@ -73,14 +99,14 @@ function snake(){const j=JUEGOS[0],N=18,C=18;
    if(puntos===40&&premio('snake','Snake'))msg('🎁 ¡Meta cumplida! Ganaste 1 sobre. Sigue para el récord.');
    clearInterval(tm);tm=setInterval(paso,Math.max(55,130-puntos*2))}
   else cuerpo.pop();dibujar()}
- function empezar(){raiz.querySelector('#go').textContent='↻ Reiniciar';cuerpo=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir=sig={x:1,y:0};puntos=0;comida=libre();vivo=true;raiz.querySelector('#sn').textContent=0;msg('');clearInterval(tm);tm=setInterval(paso,130);dibujar()}
- const girar=(dx,dy)=>{if(!vivo)return;if(dx===-dir.x&&dy===-dir.y)return;sig={x:dx,y:dy}};
+ function empezar(){raiz.querySelector('#go').textContent='↻ Reiniciar';cuerpo=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir={x:1,y:0};cola=[];puntos=0;comida=libre();vivo=true;raiz.querySelector('#sn').textContent=0;msg('');clearInterval(tm);tm=setInterval(paso,130);dibujar()}
+ /* los giros rápidos se guardan en fila (hasta 2) para que no se pierda ninguno entre un paso y otro */
+ const girar=(dx,dy)=>{if(!vivo)return;const ref=cola.length?cola[cola.length-1]:dir;if((dx===ref.x&&dy===ref.y)||(dx===-ref.x&&dy===-ref.y))return;if(cola.length<2)cola.push({x:dx,y:dy})};
  raiz.querySelector('#go').onclick=empezar;
- raiz.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.d.split(',').map(Number);girar(dx,dy)});
+ joystick(raiz.querySelector('#joy'),(dx,dy)=>{if(!vivo)empezar();girar(dx,dy)});
  teclas(raiz,e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(m){girar(...m);return true}if(e.key===' '&&!vivo){empezar();return true}});
- let t0=null;cv.addEventListener('touchstart',e=>{t0=e.touches[0]},{passive:true});
- cv.addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;if(Math.max(Math.abs(dx),Math.abs(dy))>20)Math.abs(dx)>Math.abs(dy)?girar(Math.sign(dx),0):girar(0,Math.sign(dy));t0=null});
- cuerpo=[];dibujar();msg('Usa las flechas, desliza el dedo o los botones.');
+ deslizar(cv,girar);
+ cuerpo=[];dibujar();msg(TACTIL?'Mueve el joystick o desliza el dedo sobre el juego. Tocar el joystick también empieza.':'Usa las flechas del teclado (o W A S D).');
 }
 
 /* ================= BUSCAMINAS ================= */
@@ -115,13 +141,15 @@ function minas(){const j=JUEGOS[1],N=12,M=28;
 /* ================= LADRILLOS ================= */
 function ladrillos(){const j=JUEGOS[2],W=320,H=420,FIL=8,COLS=8,BW=W/COLS,BH=16;
  const raiz=pantalla(j,`<div class="arc-hud"><span>Ladrillos: <b id="lq">0</b>/64</span><span>Vidas: <b id="lv">3</b></span><span>Récord: <b>${estado().best.ladrillos??0}</b></span></div>
-  <canvas id="cv" width="${W}" height="${H}" class="arc-cv"></canvas><div class="row"><button class="btn small" id="go">▶ Jugar</button></div>`);
+  <canvas id="cv" width="${W}" height="${H}" class="arc-cv"></canvas>
+  <div class="arc-pad"><div class="arc-barra" id="barra"><span>◀ desliza aquí · toca para lanzar ▶</span></div></div>
+  <div class="row"><button class="btn small" id="go">▶ Jugar</button></div>`);
  const cv=raiz.querySelector('#cv'),x=cv.getContext('2d'),COL=['#d8dcf0','#d8dcf0',NEON.m,NEON.v,NEON.c,NEON.g,NEON.y,'#ff8c42'];
  let muro,pal,bola,vidas,rotos,corriendo=false,pegada=true,raf=0,ultimo=0,teclaIzq=false,teclaDer=false;
  function nuevo(){muro=[];for(let f=0;f<FIL;f++)for(let c=0;c<COLS;c++)muro.push({x:c*BW+2,y:40+f*(BH+4),v:f<2?2:1,col:COL[f]});pal={x:W/2-23,w:46};vidas=3;rotos=0;saque();
-  raiz.querySelector('#lq').textContent=0;raiz.querySelector('#lv').textContent=3;msg('Mueve la paleta con el mouse, el dedo o las flechas. Toca para lanzar.');}
+  raiz.querySelector('#lq').textContent=0;raiz.querySelector('#lv').textContent=3;msg(TACTIL?'Desliza el dedo en la barra de abajo para mover la paleta, sin tapar la pelota. Toca la barra para lanzar.':'Mueve la paleta con el mouse o las flechas. Clic o espacio para lanzar.');}
  function saque(){pegada=true;bola={x:pal.x+pal.w/2,y:H-36,vx:0,vy:0,r:5}}
- function lanzar(){if(!corriendo){corriendo=true;ultimo=performance.now();clearInterval(raf);raf=setInterval(()=>bucle(performance.now()),16)}if(pegada){pegada=false;const ang=(Math.random()*.6-.3);const v=5+rotos*.05;bola.vx=v*Math.sin(ang);bola.vy=-v*Math.cos(ang)}}
+ function lanzar(){raiz.querySelector('#go').textContent='↻ Reiniciar';if(!corriendo){corriendo=true;ultimo=performance.now();clearInterval(raf);raf=setInterval(()=>bucle(performance.now()),16)}if(pegada){pegada=false;const ang=(Math.random()*.6-.3);const v=5+rotos*.05;bola.vx=v*Math.sin(ang);bola.vy=-v*Math.cos(ang)}}
  function bucle(t){if(!raiz.isConnected||!corriendo){corriendo=false;clearInterval(raf);clearInterval(raf);return}const dt=Math.min(2,(t-ultimo)/16.7);ultimo=t;
   if(teclaIzq)pal.x-=7*dt;if(teclaDer)pal.x+=7*dt;pal.x=Math.max(0,Math.min(W-pal.w,pal.x));
   if(pegada){bola.x=pal.x+pal.w/2;bola.y=H-36}else{
@@ -143,6 +171,7 @@ function ladrillos(){const j=JUEGOS[2],W=320,H=420,FIL=8,COLS=8,BW=W/COLS,BH=16;
  const mover=cx=>{const r=cv.getBoundingClientRect();pal.x=(cx-r.left)*(W/r.width)-pal.w/2;if(!corriendo)dibujar()};
  cv.addEventListener('mousemove',e=>mover(e.clientX));cv.addEventListener('touchmove',e=>{mover(e.touches[0].clientX);e.preventDefault()},{passive:false});
  cv.addEventListener('click',()=>{if(vidas>0&&rotos<muro.length)lanzar()});cv.addEventListener('touchstart',e=>{mover(e.touches[0].clientX)},{passive:true});
+ barra(raiz.querySelector('#barra'),W,d=>{pal.x=Math.max(0,Math.min(W-pal.w,pal.x+d));if(pegada)bola.x=pal.x+pal.w/2;if(!corriendo)dibujar()},()=>{if(vidas>0&&rotos<muro.length)lanzar()});
  teclas(raiz,e=>{if(e.key==='ArrowLeft'||e.key==='a'){teclaIzq=e.type==='keydown';return true}if(e.key==='ArrowRight'||e.key==='d'){teclaDer=e.type==='keydown';return true}if(e.key===' '){if(vidas>0)lanzar();return true}});
  const suelta=e=>{if(!raiz.isConnected)return removeEventListener('keyup',suelta,true);if(e.key==='ArrowLeft'||e.key==='a')teclaIzq=false;if(e.key==='ArrowRight'||e.key==='d')teclaDer=false};addEventListener('keyup',suelta,true);
  raiz.querySelector('#go').onclick=()=>{clearInterval(raf);corriendo=false;clearInterval(raf);nuevo();dibujar();lanzar();raiz.querySelector('#go').textContent='↻ Reiniciar'};
@@ -175,7 +204,7 @@ function memo(){const j=JUEGOS[3],LIM=28,PARES=12;
 function invasores(){const j=JUEGOS.find(g=>g.id==='invasores'),W=320,H=420,COLS=8,FILAS=5,META=3,P=3;
  const raiz=pantalla(j,`<div class="arc-hud"><span>Oleada <b id="io">1</b>/${META}</span><span>Vidas <b id="iv">❤❤❤</b></span><span>Puntos <b id="ip">0</b></span></div>
   <canvas id="cv" width="${W}" height="${H}" class="arc-cv"></canvas>
-  <div class="arc-pad"><div><button data-m="-1">◀</button><button data-m="1">▶</button></div></div>
+  <div class="arc-pad"><div class="arc-barra" id="barra"><span>◀ desliza aquí para mover la nave ▶</span></div></div>
   <div class="row"><button class="btn small" id="go">▶ Jugar</button></div>`);
  const cv=raiz.querySelector('#cv'),x=cv.getContext('2d');
  /* sprites propios de 8×6 (dos cuadros de animación cada uno) */
@@ -238,11 +267,11 @@ function invasores(){const j=JUEGOS.find(g=>g.id==='invasores'),W=320,H=420,COLS
  cv.addEventListener('mousemove',e=>mover(e.clientX));cv.addEventListener('mouseleave',()=>destino=null);
  cv.addEventListener('touchstart',e=>mover(e.touches[0].clientX),{passive:true});cv.addEventListener('touchmove',e=>{mover(e.touches[0].clientX);e.preventDefault()},{passive:false});
  cv.addEventListener('click',()=>{if(!corriendo)empezar()});
- raiz.querySelectorAll('[data-m]').forEach(b=>{const on=v=>{destino=null;if(b.dataset.m<0)izq=v;else der=v};b.addEventListener('pointerdown',()=>on(true));['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>on(false)))});
+ barra(raiz.querySelector('#barra'),W,d=>{izq=der=false;destino=Math.max(14,Math.min(W-14,(destino??nave.x)+d))},()=>{if(!corriendo)empezar()});
  teclas(raiz,e=>{if(['ArrowLeft','a','ArrowRight','d'].includes(e.key)){destino=null;if(e.key==='ArrowLeft'||e.key==='a')izq=true;else der=true;return true}if(e.key===' '){if(!corriendo)empezar();return true}});
  const suelta=e=>{if(!raiz.isConnected)return removeEventListener('keyup',suelta,true);if(e.key==='ArrowLeft'||e.key==='a')izq=false;if(e.key==='ArrowRight'||e.key==='d')der=false};addEventListener('keyup',suelta,true);
  raiz.querySelector('#go').onclick=empezar;
- nuevo();aviso=0;dibujar();msg('Mueve la nave con el mouse, el dedo o las flechas. Dispara sola: tú esquiva y apunta.');
+ nuevo();aviso=0;dibujar();msg(TACTIL?'Desliza el dedo en la barra de abajo para mover la nave sin tapar la pantalla. Dispara sola: tú esquiva y apunta.':'Mueve la nave con el mouse o las flechas. Dispara sola: tú esquiva y apunta.');
 }
 
 /* ================= BLOQUES QUE CAEN =================
@@ -251,7 +280,7 @@ function invasores(){const j=JUEGOS.find(g=>g.id==='invasores'),W=320,H=420,COLS
 function bloques(){const j=JUEGOS.find(g=>g.id==='bloques'),C=18,AN=10,AL=20,META=30,W=AN*C+96,H=AL*C;
  const raiz=pantalla(j,`<div class="arc-hud"><span>Filas <b id="bf">0</b>/${META}</span><span>Nivel <b id="bn">1</b></span><span>Récord <b>${estado().best.bloques??0}</b></span></div>
   <canvas id="cv" width="${W}" height="${H}" class="arc-cv"></canvas>
-  <div class="arc-pad"><div><button data-k="izq">◀</button><button data-k="rot">⟳</button><button data-k="der">▶</button><button data-k="baja">▼</button><button data-k="cae">⤓</button></div></div>
+  <div class="arc-pad arc-pad2"><div><button data-k="izq">◀</button><button data-k="baja">▼</button><button data-k="der">▶</button></div><div><button data-k="cae" class="chico">⤓</button><button data-k="rot" class="grande">⟳</button></div></div>
   <div class="row"><button class="btn small" id="go">▶ Jugar</button></div>`);
  const cv=raiz.querySelector('#cv'),x=cv.getContext('2d');
  const PIEZAS=[
@@ -294,14 +323,14 @@ function bloques(){const j=JUEGOS.find(g=>g.id==='bloques'),C=18,AN=10,AL=20,MET
   x.font='8px "Press Start 2P",monospace';x.fillStyle='#cfe3ff';x.fillText('META',ox,162);x.fillStyle=NEON.m;x.font='14px "Press Start 2P",monospace';x.fillText(String(META),ox,184)}
  function empezar(){clearInterval(tm);nuevo();corriendo=true;reloj();msg('');raiz.querySelector('#go').textContent='↻ Reiniciar';dibujar()}
  raiz.querySelector('#go').onclick=empezar;
- raiz.querySelectorAll('[data-k]').forEach(b=>{let rep=null;const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();accion(k);if(k==='izq'||k==='der'||k==='baja'){clearInterval(rep);rep=setTimeout(function r(){accion(k);rep=setTimeout(r,60)},220)}});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(rep)))});
+ raiz.querySelectorAll('[data-k]').forEach(b=>{let rep=null;const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();if(!corriendo){empezar();return}vibra();accion(k);if(k==='izq'||k==='der'||k==='baja'){clearInterval(rep);rep=setTimeout(function r(){accion(k);rep=setTimeout(r,60)},220)}});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(rep)))});
  teclas(raiz,e=>{const k={ArrowLeft:'izq',a:'izq',ArrowRight:'der',d:'der',ArrowDown:'baja',s:'baja',ArrowUp:'rot',w:'rot',' ':'cae'}[e.key];if(!k)return;if(!corriendo&&e.key===' '){empezar();return true}accion(k);return true});
  /* en el celular: tocar gira, deslizar mueve, deslizar hacia abajo la deja caer */
  let t0=null,mx=0;cv.addEventListener('touchstart',e=>{t0=e.touches[0];mx=0},{passive:true});
  cv.addEventListener('touchmove',e=>{if(!t0)return;e.preventDefault();const dx=e.touches[0].clientX-t0.clientX,paso=Math.trunc(dx/22);while(mx<paso){accion('der');mx++}while(mx>paso){accion('izq');mx--}},{passive:false});
  cv.addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;if(dy>60&&Math.abs(dy)>Math.abs(dx))accion('cae');else if(Math.abs(dx)<10&&Math.abs(dy)<10){if(!corriendo)empezar();else accion('rot')}t0=null});
  cv.addEventListener('click',()=>{if(!corriendo&&!('ontouchstart' in window))empezar()});
- nuevo();corriendo=false;pieza=null;dibujar();msg('Flechas para mover, ▲ para girar, espacio para dejarla caer. En el celular: toca para girar y desliza.');
+ nuevo();corriendo=false;pieza=null;dibujar();msg(TACTIL?'Botones de abajo: ◀ ▼ ▶ para mover, ⟳ para girar y ⤓ para dejarla caer. También puedes tocar el pozo para girar y deslizar para mover.':'Flechas para mover, ▲ para girar, espacio para dejarla caer.');
 }
 
 /* etiqueta «NUEVO» sobre el botón hasta que la persona entra a la Sala Arcade por primera vez */
